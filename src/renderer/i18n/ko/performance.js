@@ -34,6 +34,8 @@ export default {
   afterLaunch_keep: "런처를 열어 두기",
   afterLaunch_minimize: "런처 최소화",
   afterLaunch_hide: "게임이 종료될 때까지 숨기기",
+  afterLaunch_performance: "Performance 모드로 전환 (메모리 확보)",
+  afterLaunchLightHint: "“Performance 모드로 전환”을 고르면 런처가 닫히고 Performance 모드가 게임을 실행하며, 플레이가 끝나면 이 런처가 다시 열려요. 그 플레이 동안에는 Discord, 성능 기록, 충돌 진단을 쓸 수 없어요.",
   windowWidth: "창 너비",
   windowHeight: "창 높이",
   windowAuto: "자동",

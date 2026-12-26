@@ -14,6 +14,7 @@
     "dist:dir": "electron-builder --win --x64 --dir",
     "release": "electron-builder --win --x64 --publish always",
     "dist:mac": "electron-builder --mac --universal --publish never",
+    "dist:linux": "electron-builder --linux --x64 --publish never",
     "check": "node scripts/check.js",
     "mod:badge": "node scripts/build-badge-mod.js",
     "check:package": "node scripts/check-package.js",
@@ -59,10 +60,15 @@
       "enableEmbeddedAsarIntegrityValidation": true,
       "onlyLoadAppFromAsar": true
     },
+    "beforePack": "./scripts/stage-perf.js",
     "extraResources": [
       {
         "from": "build/icon.ico",
         "to": "venus.ico"
+      },
+      {
+        "from": "dist/perf-stage/${os}-${arch}",
+        "to": "perf"
       }
     ],
     "win": {
@@ -92,7 +98,11 @@
         "AppImage"
       ],
       "icon": "build/icon.png",
-      "category": "Game"
+      "category": "Game",
+      "artifactName": "VenusLauncher-x86_64.${ext}",
+      "mimeTypes": [
+        "x-scheme-handler/venus"
+      ]
     },
     "mac": {
       "target": [

@@ -1,0 +1,16 @@
+# Venus Launcher X - modo Performance: lanzador nativo que comparte la carpeta de datos con el de Electron.
+[workspace]
+resolver = "2"
+members = ["venus-core", "venus-performance", "venus-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true

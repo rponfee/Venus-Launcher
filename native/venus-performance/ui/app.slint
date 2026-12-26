@@ -1,0 +1,601 @@
+// Venus Launcher X - modo Performance. Paleta y medidas: docs/contrato/identidad-visual.md.
+
+export struct InstanceItem {
+    id: string,
+    name: string,
+    version: string,
+    played: string,
+    loader-color: color,
+    // Se puede lanzar desde este modo.
+    ready: bool,
+    // Por qué no se puede lanzar acá; vacío si está lista.
+    note: string,
+}
+
+// starting: esperando que cierre el modo Calidad. blocked: el modo Calidad sigue abierto. duplicate: ya hay otra
+// copia del modo Performance abierta.
+export enum Phase { starting, blocked, duplicate, idle, preparing, running }
+
+export enum StatusKind { info, ok, error }
+
+// Una instancia lista para jugar, en el menú de la bandeja.
+export struct TrayItem {
+    id: string,
+    title: string,
+}
+
+// Ícono de la bandeja del sistema: jugar sin abrir la ventana. No comparte estado con la ventana: el programa le
+// pasa las instancias y si hay una partida en curso (src/tray.rs).
+export component Tray inherits SystemTrayIcon {
+    in property <[TrayItem]> instances;
+    in property <bool> busy;
+    in property <bool> quality-available;
+    callback play(string);
+    callback show-window();
+    callback switch-quality();
+    callback quit();
+
+    icon: @image-url("../../../src/renderer/assets/logo-64.png");
+    tooltip: "Venus Launcher · Performance";
+    title: "Venus Launcher";
+    clicked => { root.show-window(); }
+
+    Menu {
+        for item in root.instances: MenuItem {
+            title: item.title;
+            enabled: !root.busy;
+            activated => { root.play(item.id); }
+        }
+        MenuSeparator { }
+        MenuItem {
+            title: "Abrir Venus Launcher";
+            activated => { root.show-window(); }
+        }
+        MenuItem {
+            title: "Modo Calidad";
+            enabled: root.quality-available && !root.busy;
+            activated => { root.switch-quality(); }
+        }
+        MenuItem {
+            title: "Salir";
+            activated => { root.quit(); }
+        }
+    }
+}
+
+global Theme {
+    out property <color> bg: #0c0705;
+    out property <color> surface: #1b130e;
+    out property <color> surface-mid: #231912;
+    out property <color> surface-hi: #2c2017;
+    out property <color> surface-top: #382a1e;
+    out property <color> border: #443321;
+    out property <color> text: #fff3e3;
+    out property <color> text-soft: #d4bfa8;
+    out property <color> muted: #ad9781;
+    out property <color> accent: #f29a2e;
+    out property <color> accent-hi: #ffc562;
+    out property <color> accent-lo: #d9761c;
+    out property <color> accent-deep: #9b4512;
+    out property <color> ink: #2b1405;
+    out property <color> cream: #ffe6b0;
+    out property <color> danger-text: #f07a70;
+    out property <color> danger-wash: #35201a;
+    out property <color> danger-line: #76302a;
+    out property <color> success-text: #8ee6a5;
+}
+
+// Botón secundario (`.btn` del modo Calidad): JUGAR es el único primario.
+component SoftButton inherits Rectangle {
+    in property <string> text;
+    in property <bool> enabled: true;
+    in property <bool> danger;
+    callback clicked();
+
+    height: 36px;
+    min-width: label.preferred-width + 32px;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: root.danger ? Theme.danger-line : Theme.border;
+    background: !root.enabled ? Theme.surface : root.danger ? Theme.danger-wash : touch.has-hover ? Theme.surface-top : Theme.surface-hi;
+
+    label := Text {
+        text: root.text;
+        color: !root.enabled ? Theme.muted : root.danger ? Theme.danger-text : Theme.text-soft;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        clicked => { root.clicked(); }
+    }
+}
+
+// Cuenta activa: inicial, nombre visible y tipo.
+component AccountChip inherits Rectangle {
+    in property <string> name;
+    in property <string> initial;
+    in property <string> kind;
+    in property <bool> ok;
+
+    height: 36px;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: Theme.border;
+    background: Theme.surface;
+
+    HorizontalLayout {
+        padding-left: 4px;
+        padding-right: 12px;
+        spacing: 8px;
+        VerticalLayout {
+            alignment: center;
+            Rectangle {
+                width: 28px;
+                height: 28px;
+                border-radius: 7px;
+                background: root.ok ? Theme.accent-deep : Theme.surface-top;
+                Text {
+                    text: root.initial;
+                    color: Theme.cream;
+                    font-size: 14px;
+                    font-weight: 700;
+                }
+            }
+        }
+        VerticalLayout {
+            alignment: center;
+            spacing: 0px;
+            Text {
+                text: root.name;
+                color: Theme.text;
+                font-size: 13px;
+                font-weight: 600;
+                overflow: elide;
+                max-width: 170px;
+            }
+            Text {
+                text: root.kind;
+                color: root.ok ? Theme.muted : Theme.danger-text;
+                font-size: 11px;
+                overflow: elide;
+                max-width: 170px;
+            }
+        }
+    }
+}
+
+component InstanceCard inherits Rectangle {
+    in property <InstanceItem> item;
+    in property <bool> selected;
+    // Esta instancia se está preparando o está abierta.
+    in property <bool> preparing;
+    in property <bool> playing;
+    callback clicked();
+
+    height: 64px;
+    border-radius: 12px;
+    border-width: 1px;
+    border-color: root.selected ? Theme.accent : Theme.border;
+    background: root.selected ? Theme.surface-hi : touch.has-hover ? Theme.surface-mid : Theme.surface;
+
+    touch := TouchArea {
+        clicked => { root.clicked(); }
+    }
+
+    HorizontalLayout {
+        padding: 12px;
+        padding-right: 16px;
+        spacing: 12px;
+        Rectangle {
+            width: 6px;
+            border-radius: 3px;
+            background: root.item.loader-color;
+        }
+        // Se queda con todo el ancho libre: así el tiempo jugado termina contra el borde derecho.
+        VerticalLayout {
+            horizontal-stretch: 1;
+            alignment: center;
+            spacing: 2px;
+            Text {
+                text: root.item.name;
+                color: Theme.text;
+                font-size: 15px;
+                font-weight: 600;
+                overflow: elide;
+            }
+            Text {
+                text: root.item.version;
+                color: Theme.muted;
+                font-size: 12px;
+                overflow: elide;
+            }
+        }
+        Text {
+            horizontal-stretch: 0;
+            horizontal-alignment: right;
+            vertical-alignment: center;
+            text: root.playing ? "En juego" : root.preparing ? "Preparando…" : root.item.ready ? root.item.played : "Abrir en modo Calidad";
+            color: root.playing ? Theme.success-text : root.preparing ? Theme.accent-hi : root.item.ready ? Theme.text-soft : Theme.muted;
+            font-size: 12px;
+        }
+    }
+}
+
+// Tecla: la cara baja sobre una base más oscura al presionar.
+component PlayButton inherits Rectangle {
+    in property <string> label;
+    in property <bool> enabled: true;
+    callback clicked();
+
+    height: 56px;
+    border-radius: 12px;
+    background: root.enabled ? Theme.accent-deep : Theme.surface;
+
+    Rectangle {
+        y: touch.pressed ? 3px : 0px;
+        height: parent.height - 5px;
+        border-radius: 12px;
+        background: !root.enabled ? Theme.surface-hi : touch.has-hover ? Theme.accent-hi : Theme.accent;
+        Text {
+            text: root.label;
+            color: root.enabled ? Theme.ink : Theme.muted;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+    }
+
+    touch := TouchArea {
+        enabled: root.enabled;
+        clicked => { root.clicked(); }
+    }
+}
+
+// Avance de la preparación; `value` negativo = todavía no se sabe cuánto falta.
+component ProgressBar inherits Rectangle {
+    in property <float> value;
+
+    height: 6px;
+    border-radius: 3px;
+    background: Theme.surface-top;
+    clip: true;
+
+    if root.value >= 0: Rectangle {
+        x: 0px;
+        width: parent.width * min(1, root.value);
+        border-radius: 3px;
+        background: @linear-gradient(90deg, Theme.accent-lo 0%, Theme.accent-hi 100%);
+    }
+    if root.value < 0: Rectangle {
+        width: parent.width * 0.25;
+        x: (parent.width + self.width) * mod(animation-tick(), 1400ms) / 1400ms - self.width;
+        border-radius: 3px;
+        background: Theme.accent-lo;
+    }
+}
+
+component AboutDialog inherits Rectangle {
+    in property <string> version;
+    callback close();
+
+    background: #000000b8;
+
+    // Nada de lo que queda debajo recibe clics; tocar fuera de la tarjeta cierra.
+    TouchArea {
+        clicked => { root.close(); }
+    }
+
+    Rectangle {
+        width: 420px;
+        height: card.preferred-height;
+        border-radius: 16px;
+        border-width: 1px;
+        border-color: Theme.border;
+        background: Theme.surface;
+
+        TouchArea { }
+
+        card := VerticalLayout {
+            padding: 24px;
+            spacing: 10px;
+            Text {
+                text: "VENUS";
+                color: Theme.cream;
+                font-size: 22px;
+                font-weight: 800;
+                letter-spacing: 4px;
+            }
+            Text {
+                text: "Venus Launcher X · modo Performance";
+                color: Theme.text;
+                font-size: 14px;
+                font-weight: 600;
+            }
+            Text {
+                text: "Versión " + root.version;
+                color: Theme.text-soft;
+                font-size: 13px;
+            }
+            Text {
+                text: "El lanzador liviano: comparte cuentas, instancias y carpeta de datos con el modo Calidad.";
+                color: Theme.muted;
+                font-size: 12px;
+                wrap: word-wrap;
+            }
+            Rectangle {
+                height: 1px;
+                background: Theme.border;
+            }
+            Text {
+                text: "Interfaz hecha con Slint";
+                color: Theme.text;
+                font-size: 13px;
+                font-weight: 600;
+            }
+            Text {
+                text: "https://slint.dev · usado bajo la Slint Royalty-free License 2.0.";
+                color: Theme.muted;
+                font-size: 12px;
+                wrap: word-wrap;
+            }
+            Text {
+                text: "Venus Launcher X se distribuye bajo la licencia MIT.";
+                color: Theme.muted;
+                font-size: 12px;
+                wrap: word-wrap;
+            }
+            HorizontalLayout {
+                alignment: end;
+                padding-top: 6px;
+                SoftButton {
+                    text: "Cerrar";
+                    clicked => { root.close(); }
+                }
+            }
+        }
+    }
+}
+
+export component App inherits Window {
+    in property <[InstanceItem]> instances;
+    in property <Phase> phase: Phase.starting;
+    // Línea corta de estado; vacía = se muestra por qué no se puede jugar, si hay un motivo. Al elegir otra
+    // instancia se vacía: el resultado de la partida anterior no puede tapar ese motivo.
+    in-out property <string> status;
+    in property <StatusKind> status-kind;
+    // Último aviso de la preparación o del registro de la partida.
+    in property <string> notice;
+    in property <float> progress: -1;
+    in property <string> account-name;
+    in property <string> account-initial;
+    in property <string> account-kind;
+    in property <bool> account-ok;
+    in property <string> account-hint;
+    in property <bool> quality-available;
+    in property <string> quality-hint;
+    in property <string> playing-id;
+    in property <string> version;
+    // Por qué esta copia no puede abrir (fase duplicate).
+    in property <string> duplicate-text;
+    in-out property <int> selected: 0;
+    in-out property <bool> about-open;
+    callback play(string);
+    callback stop();
+    callback retry();
+    callback quit();
+    callback switch-quality();
+
+    property <bool> busy: root.phase == Phase.preparing || root.phase == Phase.running;
+    // Todavía no se entró al modo: no hay cuenta ni instancias que mostrar.
+    property <bool> outside: root.phase == Phase.starting || root.phase == Phase.blocked || root.phase == Phase.duplicate;
+    property <bool> can-play: root.phase == Phase.idle && root.account-ok && root.instances.length > 0 && root.instances[root.selected].ready;
+    property <string> idle-hint: root.phase != Phase.idle ? "" : !root.account-ok ? root.account-hint : root.instances.length > 0 ? root.instances[root.selected].note : "";
+
+    title: "Venus Launcher · Performance";
+    preferred-width: 960px;
+    preferred-height: 620px;
+    min-width: 760px;
+    min-height: 480px;
+    max-width: 1280px;
+    max-height: 800px;
+    background: Theme.bg;
+
+    VerticalLayout {
+        padding: 24px;
+        padding-bottom: 14px;
+        spacing: 16px;
+
+        // Solo la lista se estira: el encabezado y el pie se quedan con su alto.
+        HorizontalLayout {
+            vertical-stretch: 0;
+            spacing: 12px;
+            VerticalLayout {
+                alignment: center;
+                spacing: 0px;
+                Text {
+                    text: "VENUS";
+                    color: Theme.cream;
+                    font-size: 26px;
+                    font-weight: 800;
+                    letter-spacing: 4px;
+                }
+                Text {
+                    text: "MODO PERFORMANCE";
+                    color: Theme.muted;
+                    font-size: 11px;
+                    letter-spacing: 3px;
+                }
+            }
+            Rectangle { }
+            VerticalLayout {
+                alignment: center;
+                spacing: 4px;
+                HorizontalLayout {
+                    alignment: end;
+                    spacing: 12px;
+                    // Antes de entrar al modo no se leyó ninguna cuenta.
+                    if !root.outside: AccountChip {
+                        name: root.account-name;
+                        initial: root.account-initial;
+                        kind: root.account-kind;
+                        ok: root.account-ok;
+                    }
+                    SoftButton {
+                        text: "Modo Calidad";
+                        enabled: root.quality-available && !root.busy;
+                        clicked => { root.switch-quality(); }
+                    }
+                }
+                if !root.quality-available && root.quality-hint != "": Text {
+                    text: root.quality-hint;
+                    horizontal-alignment: right;
+                    color: Theme.muted;
+                    font-size: 11px;
+                    overflow: elide;
+                }
+            }
+        }
+
+        if root.phase == Phase.starting: Rectangle {
+            vertical-stretch: 1;
+            Text {
+                text: "Esperando a que el modo Calidad termine de cerrarse…";
+                color: Theme.text-soft;
+                font-size: 14px;
+            }
+        }
+
+        if root.phase == Phase.blocked || root.phase == Phase.duplicate: Rectangle {
+            vertical-stretch: 1;
+            Rectangle {
+                width: 440px;
+                height: blocked.preferred-height;
+                border-radius: 16px;
+                border-width: 1px;
+                border-color: Theme.border;
+                background: Theme.surface;
+                blocked := VerticalLayout {
+                    padding: 24px;
+                    spacing: 12px;
+                    Text {
+                        text: root.phase == Phase.duplicate ? "El modo Performance ya está abierto" : "El modo Calidad está abierto";
+                        color: Theme.cream;
+                        font-size: 18px;
+                        font-weight: 700;
+                    }
+                    Text {
+                        text: root.phase == Phase.duplicate ? root.duplicate-text : "Los dos modos no pueden usar la carpeta de datos a la vez. Cerrá el modo Calidad y volvé a intentar.";
+                        color: Theme.text-soft;
+                        font-size: 13px;
+                        wrap: word-wrap;
+                    }
+                    HorizontalLayout {
+                        alignment: start;
+                        padding-top: 4px;
+                        SoftButton {
+                            text: root.phase == Phase.duplicate ? "Cerrar" : "Reintentar";
+                            clicked => {
+                                if root.phase == Phase.duplicate {
+                                    root.quit();
+                                } else {
+                                    root.retry();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        if !root.outside: VerticalLayout {
+            vertical-stretch: 1;
+            spacing: 10px;
+            Text {
+                text: root.instances.length > 0 ? "Tus instancias" : "No hay instancias todavía. Creá una en el modo Calidad.";
+                color: Theme.text-soft;
+                font-size: 13px;
+            }
+            Flickable {
+                vertical-stretch: 1;
+                content-height: root.instances.length * 72px;
+                for item[index] in root.instances: InstanceCard {
+                    y: index * 72px;
+                    width: parent.width;
+                    item: item;
+                    selected: index == root.selected;
+                    preparing: root.phase == Phase.preparing && item.id == root.playing-id;
+                    playing: root.phase == Phase.running && item.id == root.playing-id;
+                    clicked => {
+                        if root.phase == Phase.idle && index != root.selected {
+                            root.selected = index;
+                            root.status = "";
+                        }
+                    }
+                }
+            }
+        }
+
+        VerticalLayout {
+            vertical-stretch: 0;
+            spacing: 8px;
+            Text {
+                text: root.status != "" ? root.status : root.idle-hint;
+                color: root.status == "" ? Theme.muted : root.status-kind == StatusKind.error ? Theme.danger-text : root.status-kind == StatusKind.ok ? Theme.success-text : Theme.text-soft;
+                font-size: 13px;
+                wrap: word-wrap;
+            }
+            if root.notice != "": Text {
+                text: root.notice;
+                color: Theme.accent-hi;
+                font-size: 12px;
+                wrap: word-wrap;
+            }
+            if root.phase == Phase.preparing: ProgressBar {
+                value: root.progress;
+            }
+            HorizontalLayout {
+                spacing: 12px;
+                PlayButton {
+                    horizontal-stretch: 1;
+                    label: root.phase == Phase.preparing ? "PREPARANDO" : root.phase == Phase.running ? "EN JUEGO" : "JUGAR";
+                    enabled: root.can-play;
+                    clicked => { root.play(root.instances[root.selected].id); }
+                }
+                if root.busy: VerticalLayout {
+                    alignment: start;
+                    SoftButton {
+                        height: 51px;
+                        width: 132px;
+                        danger: root.phase == Phase.running;
+                        text: root.phase == Phase.running ? "Detener" : "Cancelar";
+                        clicked => { root.stop(); }
+                    }
+                }
+            }
+            HorizontalLayout {
+                alignment: start;
+                spacing: 6px;
+                Text {
+                    text: "Venus Launcher X " + root.version + " · Interfaz hecha con Slint ·";
+                    color: Theme.muted;
+                    font-size: 11px;
+                }
+                Text {
+                    text: "Acerca de";
+                    color: about-touch.has-hover ? Theme.accent-hi : Theme.text-soft;
+                    font-size: 11px;
+                    about-touch := TouchArea {
+                        clicked => { root.about-open = true; }
+                    }
+                }
+            }
+        }
+    }
+
+    if root.about-open: AboutDialog {
+        version: root.version;
+        close => { root.about-open = false; }
+    }
+}

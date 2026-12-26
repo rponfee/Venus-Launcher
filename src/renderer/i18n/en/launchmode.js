@@ -1,0 +1,20 @@
+// Performance mode: Settings > General card and mode-switch notices (features/launchmode.js)
+export default {
+  cardTitle: 'Performance mode',
+  cardSub: 'A lightweight version of Venus Launcher, built to open instantly and play while using very little memory. It uses your same accounts, instances and data folder.',
+  pointPlay: 'Pick an instance that is already installed and play: vanilla, Fabric, Quilt, Forge or NeoForge.',
+  pointShared: 'Play time and your sessions are recorded just like here.',
+  pointBack: 'Come back to this mode whenever you want with its "Quality mode" button.',
+  cardNote: 'Installing versions and mods, friends, skins and every other feature stay in this mode (Quality). When you switch, the launcher closes and Performance mode opens; next time, the last mode you used opens.',
+  switchBtn: 'Switch to Performance mode',
+  confirmTitle: 'Switch to Performance mode?',
+  confirmText: 'Venus Launcher will close and Performance mode will open. To come back, use its "Quality mode" button.',
+  confirmOk: 'Switch',
+  switchFailed: 'Could not switch modes',
+  noticePerfFailedTitle: 'Performance mode could not open',
+  noticePerfFailedText: 'It could not show its window on this computer, so you are still in Quality mode.',
+  noticeHandoverFailedTitle: 'You are back in Quality mode',
+  noticeHandoverFailedText: 'Performance mode did not manage to open last time. You can try again from Settings > General.',
+  noticeUpdateCheckTitle: 'Quality mode opened to check for updates',
+  noticeUpdateCheckText: 'You had not opened it for over a week, and this is the mode that updates the launcher. Next time, Performance mode opens again.',
+};

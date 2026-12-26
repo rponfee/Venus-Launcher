@@ -1,0 +1,14 @@
+{
+  "id": "quilt-prueba",
+  "inheritsFrom": "26.2",
+  "type": "release",
+  "mainClass": "org.quiltmc.loader.impl.launch.knot.KnotClient",
+  "arguments": { "game": [] },
+  "libraries": [
+    { "name": "net.fabricmc:sponge-mixin:0.15.3+mixin.0.8.7", "url": "https://maven.fabricmc.net/" },
+    { "name": "org.quiltmc:quilt-json5:1.0.4+final", "url": "https://maven.quiltmc.org/repository/release/" },
+    { "name": "com.google.code.gson:gson:2.10.1", "url": "https://maven.quiltmc.org/repository/release/" },
+    { "name": "org.quiltmc:quilt-loader:0.29.2", "url": "https://maven.quiltmc.org/repository/release/" },
+    { "name": "net.fabricmc:intermediary:26.2", "url": "https://maven.fabricmc.net/" }
+  ]
+}

@@ -1,0 +1,3 @@
+{ "id": "forge-viejo", "name": "Forge 1.12.2 (sintético)", "mcVersion": "1.12.2", "loader": "forge", "loaderVersion": "14.23.5.2860", "preset": null, "versionId": "1.12.2-forge-prueba", "installed": true,
+  "memory": { "override": true, "min": 1024, "max": 2048 }, "java": { "path": "${RAIZ}/java/java8", "args": "" },
+  "window": { "override": false, "width": 0, "height": 0, "fullscreen": false }, "created": 1766700000003 }

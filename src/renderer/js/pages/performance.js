@@ -63,6 +63,26 @@ async function fallbackPlan(err) {
   };
 }
 
+
+// "Al iniciar el juego". La cuarta opción (pasar al modo Performance, que libera la memoria del launcher mientras se
+// juega) aparece solo si ese modo viene con esta instalación, o si ya estaba elegida.
+function afterLaunchSelect(s, queueSave) {
+  const option = (v) => ({ value: v, label: t(`performance.afterLaunch_${v}`) });
+  const current = s.afterLaunch || 'minimize';
+  const base = ['keep', 'minimize', 'hide'];
+  const select = selectEl((current === 'performance' ? [...base, 'performance'] : base).map(option), current, (v) => queueSave({ afterLaunch: v }));
+  select.title = t('performance.afterLaunchLightHint');
+  if (current !== 'performance') {
+    api
+      .invoke('launchmode:status')
+      .then((st) => {
+        if (st?.available && select.isConnected) select.append(h('option', { value: 'performance' }, t('performance.afterLaunch_performance')));
+      })
+      .catch(() => {});
+  }
+  return select;
+}
+
 export default {
   ns: ['performance', 'perf', 'datatools'],
   css: ['pages/performance', 'features/perf', 'features/datatools'],
@@ -259,7 +279,7 @@ export default {
           'div',
           { class: 'form-grid' },
           field(t('performance.priority'), selectEl(['low', 'normal', 'above', 'high'].map((v) => ({ value: v, label: t(`performance.priority_${v}`) })), s.priority || 'normal', (v) => queueSave({ priority: v }))),
-          field(t('performance.afterLaunch'), selectEl(['keep', 'minimize', 'hide'].map((v) => ({ value: v, label: t(`performance.afterLaunch_${v}`) })), s.afterLaunch || 'minimize', (v) => queueSave({ afterLaunch: v }))),
+          field(t('performance.afterLaunch'), afterLaunchSelect(s, queueSave)),
           field(t('performance.windowWidth'), wInput, 'pf-win-w'),
           field(t('performance.windowHeight'), hInput, 'pf-win-h'),
         ),

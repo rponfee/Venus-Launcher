@@ -1,0 +1,1 @@
+{ "protocol": 1, "preferred": "quality", "quality": { "exec": "/no/existe/venus-launcher", "args": [], "version": "6.1.1", "pid": null, "startedAt": 1766700000000, "capabilities": ["authHelper", "handover"] }, "performance": {}, "handover": null }

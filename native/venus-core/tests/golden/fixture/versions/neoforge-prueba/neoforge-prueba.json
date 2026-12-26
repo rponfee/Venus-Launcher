@@ -1,0 +1,29 @@
+{
+  "id": "neoforge-prueba",
+  "inheritsFrom": "26.2",
+  "type": "release",
+  "mainClass": "cpw.mods.bootstraplauncher.BootstrapLauncher",
+  "arguments": {
+    "game": ["--fml.neoForgeVersion", "26.2.1", "--fml.fmlVersion", "4.0.24", "--fml.mcVersion", "26.2", "--fml.neoFormVersion", "20261201.101010", "--launchTarget", "forgeclient"],
+    "jvm": [
+      "-Djava.net.preferIPv6Addresses=system",
+      "-DignoreList=securejarhandler-3.0.8.jar,asm-,bootstraplauncher-2.0.2.jar,client-extra,neoforge-,${version_name}.jar",
+      "-DmergeModules=jna-5.10.0.jar,jna-platform-5.10.0.jar",
+      "-DlibraryDirectory=${library_directory}",
+      "-p",
+      "${library_directory}/cpw/mods/bootstraplauncher/2.0.2/bootstraplauncher-2.0.2.jar${classpath_separator}${library_directory}/cpw/mods/securejarhandler/3.0.8/securejarhandler-3.0.8.jar",
+      "--add-modules",
+      "ALL-MODULE-PATH",
+      "--add-opens",
+      "java.base/java.util.jar=cpw.mods.securejarhandler",
+      "--add-exports",
+      "jdk.naming.dns/com.sun.jndi.dns=java.naming"
+    ]
+  },
+  "libraries": [
+    { "name": "cpw.mods:bootstraplauncher:2.0.2", "downloads": { "artifact": { "sha1": "1a2d076cbc33b0520cbacd591224427b2a20047d", "size": 7284, "url": "https://maven.neoforged.net/releases/cpw/mods/bootstraplauncher/2.0.2/bootstraplauncher-2.0.2.jar", "path": "cpw/mods/bootstraplauncher/2.0.2/bootstraplauncher-2.0.2.jar" } } },
+    { "name": "cpw.mods:securejarhandler:3.0.8", "downloads": { "artifact": { "sha1": "c0ef95cecd8699a0449053ac7d9c160748d902cd", "size": 88094, "url": "https://maven.neoforged.net/releases/cpw/mods/securejarhandler/3.0.8/securejarhandler-3.0.8.jar", "path": "cpw/mods/securejarhandler/3.0.8/securejarhandler-3.0.8.jar" } } },
+    { "name": "net.neoforged:neoforge:26.2.1:universal", "downloads": { "artifact": { "sha1": "8f3a5f2f3fa51e0fd2c5d4ee8f8f0d8a07d5a0c1", "size": 2500000, "url": "https://maven.neoforged.net/releases/net/neoforged/neoforge/26.2.1/neoforge-26.2.1-universal.jar", "path": "net/neoforged/neoforge/26.2.1/neoforge-26.2.1-universal.jar" } } },
+    { "name": "net.neoforged:neoforge:26.2.1:client", "downloads": { "artifact": { "sha1": "5d1c2e7f0f3b4a6c8d9e0f1a2b3c4d5e6f708192", "size": 21000000, "url": "", "path": "net/neoforged/neoforge/26.2.1/neoforge-26.2.1-client.jar" } } }
+  ]
+}

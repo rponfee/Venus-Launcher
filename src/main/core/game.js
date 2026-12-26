@@ -197,7 +197,8 @@ async function start(id, opts = {}) {
   // (Los chequeos viejos que asignan settings.memory siguen funcionando: es la copia de esta partida.)
   const mem = (instance.memory?.override ? instance.memory : memoryFromChecks || settings.memory) || {};
   const win = instance.window?.override ? instance.window : settings.window || {};
-  const jvmArgs = [settings.jvmArgs, instance.java?.args].filter(Boolean).join(' ');
+  // Solo texto: un valor de otro tipo (archivo editado a mano) terminaria como un argumento suelto que Java toma por la clase principal.
+  const jvmArgs = [settings.jvmArgs, instance.java?.args].filter((a) => typeof a === 'string' && a).join(' ');
 
   let info;
   let cmd;

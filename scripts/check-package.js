@@ -4,7 +4,10 @@
 //   node scripts/check-package.js [ruta a app.asar]
 // Sin ruta: el de Windows (dist/win-unpacked) o, si no está, el de macOS (dist/mac-universal/Venus Launcher.app).
 // Para aprobar un archivo grande, agregalo a APPROVED con el motivo.
+// También mira el binario del modo Performance (resources/perf/, al lado de app.asar; lo prepara scripts/stage-perf.js):
+// si está, tiene que coincidir con su perf-manifest.json; si falta, avisa, y con VENUS_REQUIRE_PERF=1 falla.
 const asar = require('@electron/asar');
+const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
 
@@ -47,6 +50,29 @@ for (const f of files) {
   if (f.size > MAX_FILE && !APPROVED.has(unixName)) problems.push(`${unixName} pesa ${mib(f.size)} (tope ${mib(MAX_FILE)}): reducilo o aprobalo en scripts/check-package.js.`);
   for (const [re, why] of FORBIDDEN) if (re.test(f.name)) problems.push(`${unixName} no tiene que estar en el paquete: ${why}.`);
 }
+const perfDir = path.join(path.dirname(ARCHIVE), 'perf');
+const perfBin = ['venus-performance.exe', 'venus-performance'].find((name) => fs.existsSync(path.join(perfDir, name)));
+if (perfBin) {
+  let manifest = null;
+  try {
+    manifest = JSON.parse(fs.readFileSync(path.join(perfDir, 'perf-manifest.json'), 'utf8'));
+  } catch {
+    problems.push('perf/perf-manifest.json falta o no se puede leer: sin él no se puede usar el modo Performance desde un AppImage ni desde el portable.');
+  }
+  const ext = path.extname(perfBin);
+  for (const [name, entry] of Object.entries(manifest?.files || {})) {
+    const file = path.join(perfDir, name.endsWith(ext) ? name : `${name}${ext}`);
+    const data = fs.existsSync(file) ? fs.readFileSync(file) : null;
+    if (!data) problems.push(`perf/${path.basename(file)} figura en perf-manifest.json y no está en el paquete.`);
+    else if (data.length !== entry.size || crypto.createHash('sha1').update(data).digest('hex') !== entry.sha1) problems.push(`perf/${path.basename(file)} no coincide con perf-manifest.json.`);
+  }
+  if (manifest) console.log(`Modo Performance: ${perfBin} ${manifest.version}`);
+} else {
+  const text = 'Falta perf/venus-performance: este paquete sale sin el modo Performance.';
+  if (process.env.VENUS_REQUIRE_PERF === '1') problems.push(text);
+  else console.log(process.env.GITHUB_ACTIONS ? `::warning title=Modo Performance::${text}` : `AVISO: ${text}`);
+}
+
 if (problems.length) {
   for (const p of problems.slice(0, 40)) console.error(process.env.GITHUB_ACTIONS ? `::error title=Paquete::${p}` : `MAL: ${p}`);
   process.exit(1);

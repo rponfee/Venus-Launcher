@@ -36,6 +36,8 @@ export default {
   afterLaunch_keep: "Lascia il launcher aperto",
   afterLaunch_minimize: "Riduci a icona il launcher",
   afterLaunch_hide: "Nascondilo finché il gioco non si chiude",
+  afterLaunch_performance: "Passa alla modalità Performance (libera memoria)",
+  afterLaunchLightHint: "Con «Passa alla modalità Performance» il launcher si chiude, la modalità Performance avvia il gioco e al termine della sessione questo launcher si riapre. In quella sessione non ci sono Discord, cronologia delle prestazioni né diagnosi dei crash.",
   windowWidth: "Larghezza della finestra",
   windowHeight: "Altezza della finestra",
   windowAuto: "Automatica",

@@ -1,0 +1,9 @@
+{
+  "selected": "offline-5c2f0d0e7b9a3c41a6d2f3b4c5d6e7f8",
+  "clientId": "11111111-2222-4333-8444-555555555555",
+  "accounts": [
+    { "id": "offline-5c2f0d0e7b9a3c41a6d2f3b4c5d6e7f8", "type": "offline", "name": "JugadorPrueba", "uuid": "5c2f0d0e7b9a3c41a6d2f3b4c5d6e7f8", "addedAt": 1766700000000 },
+    { "id": "msa-0123456789abcdef0123456789abcdef", "type": "msa", "msClient": "cliente-de-prueba", "name": "JugadoraMsa", "uuid": "0123456789abcdef0123456789abcdef", "addedAt": 1766700000001,
+      "refresh": "enc:ZGUtcHJ1ZWJh", "token": "enc:ZGUtcHJ1ZWJh", "expiresAt": 4102444800000, "xuid": "2535400000000000", "entitled": true, "needsLogin": false }
+  ]
+}

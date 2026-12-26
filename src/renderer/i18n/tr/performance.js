@@ -36,6 +36,8 @@ export default {
   afterLaunch_keep: "Başlatıcıyı açık bırak",
   afterLaunch_minimize: "Başlatıcıyı küçült",
   afterLaunch_hide: "Oyun kapanana kadar gizle",
+  afterLaunch_performance: "Performance moduna geç (bellek boşaltır)",
+  afterLaunchLightHint: "“Performance moduna geç” seçiliyken launcher kapanır, oyunu Performance modu açar ve oturum bitince bu launcher yeniden açılır. O oturumda Discord, performans geçmişi ve çökme tanılama yoktur.",
   windowWidth: "Pencere genişliği",
   windowHeight: "Pencere yüksekliği",
   windowAuto: "Otomatik",

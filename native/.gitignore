@@ -1,0 +1,3 @@
+# Compilaciones de cargo y binarios preparados para empaquetar (scripts/stage-perf.js)
+/target/
+/dist/
