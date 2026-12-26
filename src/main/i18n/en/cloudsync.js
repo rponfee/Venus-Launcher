@@ -9,7 +9,7 @@ module.exports = {
   errApi: 'The cloud returned an error ({status}): {detail}',
   errDenied: 'The cloud rejected the operation.',
   errNotFound: 'The file was not found in the cloud.',
-  errQuota: 'The cloud rejected the upload: you probably reached the storage limit (2 GB per account). Delete old copies and try again.',
+  errQuota: "The cloud rejected the upload: you reached your account’s storage limit or the Venus cloud is full. Delete old copies and try again.",
   errPartTooLarge: 'The cloud could not save a part of the world. Try again later.',
   errRace: 'Another PC uploaded a new copy while you were uploading this one. Review the conflict and choose which one to keep.',
   errGameRunning: 'Close the game before syncing the worlds of this instance.',

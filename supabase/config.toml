@@ -1,7 +1,7 @@
 # Configuracion minima para la CLI de Supabase (supabase functions deploy).
 # stripe-webhook recibe los avisos de Stripe, que no mandan un JWT de Supabase:
 # la funcion verifica la firma de Stripe por su cuenta.
-project_id = "dzchklzaxyygbvfpagvx"
+project_id = "zewvdxafemokzheooyca"
 
 [functions.stripe-webhook]
 verify_jwt = false
@@ -13,3 +13,7 @@ verify_jwt = false
 # CurseForge requiere una sesión de usuario y acceso autorizado por la RPC.
 [functions.curseforge]
 verify_jwt = true
+
+# La llaman Mercado Pago, PayPal y el navegador sin JWT; el launcher y el panel se verifican dentro de la función.
+[functions.payments]
+verify_jwt = false

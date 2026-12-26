@@ -9,7 +9,7 @@ module.exports = {
   errApi: "De cloud gaf een fout terug ({status}): {detail}",
   errDenied: "De cloud heeft de bewerking geweigerd.",
   errNotFound: "Het bestand is niet gevonden in de cloud.",
-  errQuota: "De cloud heeft de upload geweigerd: waarschijnlijk heb je de opslaglimiet bereikt (2 GB per account). Verwijder oude kopieën en probeer het opnieuw.",
+  errQuota: "De cloud heeft de upload geweigerd: je hebt de opslaglimiet van je account bereikt of de Venus-cloud is vol. Verwijder oude kopieën en probeer het opnieuw.",
   errPartTooLarge: "De cloud kon een deel van de wereld niet opslaan. Probeer het later opnieuw.",
   errRace: "Een andere pc heeft een nieuwe kopie geüpload terwijl jij deze uploadde. Bekijk het conflict en kies welke je wilt bewaren.",
   errGameRunning: "Sluit het spel voordat je de werelden van deze instantie synchroniseert.",

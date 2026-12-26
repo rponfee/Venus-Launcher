@@ -9,7 +9,7 @@ module.exports = {
   errApi: "A nuvem respondeu com um erro ({status}): {detail}",
   errDenied: "A nuvem recusou a operação.",
   errNotFound: "O arquivo não foi encontrado na nuvem.",
-  errQuota: "A nuvem recusou o envio: você provavelmente atingiu o limite de espaço (2 GB por conta). Apague cópias antigas e tente de novo.",
+  errQuota: "A nuvem recusou o envio: você atingiu o limite de espaço da sua conta ou a nuvem do Venus está cheia. Apague cópias antigas e tente de novo.",
   errPartTooLarge: "A nuvem não conseguiu salvar uma parte do mundo. Tente mais tarde.",
   errRace: "Outro PC enviou uma cópia nova enquanto você enviava esta. Revise o conflito e escolha qual manter.",
   errGameRunning: "Feche o jogo antes de sincronizar os mundos desta instância.",

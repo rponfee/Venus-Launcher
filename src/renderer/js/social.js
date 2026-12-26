@@ -23,8 +23,12 @@ import { messagePreview } from './social/preview.js';
 import { createSupabaseBackend, SocialError } from './social/backend.js';
 import { sanitizeActivity, publicAddress, displayName, isOnline } from './social/cosmetics.js';
 
-const HEARTBEAT_MS = 60_000;
-const STALE_MS = 150_000;
+// Cada latido le llega por Realtime a cada amigo conectado. A uno por minuto, unas decenas de amigos conectados
+// agotaban los 2 millones de mensajes por mes del plan Free de Supabase: va cada 5 minutos. Los cambios de estado
+// (jugar, ausente, cerrar el launcher) se siguen mandando al momento; lo que tarda más es notar a quien se quedó
+// sin conexión de golpe (STALE_MS = dos latidos y medio, como antes).
+const HEARTBEAT_MS = 300_000;
+const STALE_MS = 750_000;
 const RESYNC_MS = 180_000;
 const IDLE_MS = 10 * 60_000;
 const TYPING_SEND_MS = 3000;

@@ -9,7 +9,7 @@ module.exports = {
   errApi: "云端返回了错误（{status}）：{detail}",
   errDenied: "云端拒绝了该操作。",
   errNotFound: "在云端找不到该文件。",
-  errQuota: "云端拒绝了上传：你可能已达到空间上限（每个账号 2 GB）。请删除旧的备份后重试。",
+  errQuota: "云端拒绝了上传：你的账号空间已达上限，或 Venus 云端已满。请删除旧的备份后重试。",
   errPartTooLarge: "云端无法保存世界的某一部分。请稍后再试。",
   errRace: "你在上传时，另一台电脑上传了新的备份。请查看冲突，并选择保留哪一个。",
   errGameRunning: "请先关闭游戏，再同步这个实例的世界。",
