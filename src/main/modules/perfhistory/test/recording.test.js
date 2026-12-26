@@ -14,6 +14,7 @@ test('el interruptor detiene las mediciones y conserva la partida parcial', asyn
     '../core/settings': { get: async () => ({ perfhistory: { enabled } }) }, '../core/game': { events },
     '../core/instances': { get: async () => ({ name: 'Demo' }) }, './perfhistory/fps': { readFps: () => null },
     './perfhistory/summary': { summarize: x => x }, './perfhistory/store': { createStore: () => ({ rotate: async () => {}, save: async x => saved.push(x) }) },
+    './perfhistory/benchmark': require('../benchmark'), '../core/util': { readJson: async (_file, fallback) => fallback, writeJson: async () => {} },
     pidusage: usage };
   const ctx = { module: { exports: {} }, require(name) { assert.ok(name in modules, name); return modules[name]; },
     console, Date, Map, setInterval(fn) { tick = fn; return { unref() {} }; }, clearInterval() {} };

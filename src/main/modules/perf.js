@@ -111,6 +111,12 @@ async function applyRecommended(instanceId, opts = {}) {
         summary.options = r.changed;
       }
       if (summary.failed.length) task.update({ detail: t('perf.taskPartial', { count: summary.failed.length }) });
+      // Si se cambió algo, queda anotado para comparar el rendimiento de antes y de después (Rendimiento > Historial).
+      if (summary.memory || summary.jvmPreset || summary.installed.length || summary.options.length) {
+        await require('./perfhistory')
+          .markOptimized(instanceId, summary)
+          .catch((err) => console.warn('[perf] antes y despues:', err?.message || err));
+      }
       return summary;
     },
     { instanceId },

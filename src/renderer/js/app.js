@@ -111,6 +111,9 @@ const STARTUP = [
   () => import('./features/clipstudio.js'), // montaje, timelapse, subir clips y galería pública
   () => import('./features/achievements.js'), // logros de Venus: revisa los cumplidos cada tanto (no hay tope de cantidad)
   () => import('./features/profilemusic.js'), // música de perfil (Openverse): tarjeta de Ajustes > Privacidad con su interruptor
+  () => import('./features/launchmode.js'), // modo Performance: tarjeta de Ajustes > General y aviso si no pudo abrirse
+  () => import('./features/tour.js'), // recorrido guiado: paleta, tarjeta de Ajustes > General y arranque si quedó pendiente
+  () => import('./features/mcplink.js'), // Claude y ChatGPT (MCP): tarjeta de Ajustes > Inteligencia artificial
 ];
 
 let cleanup = null;
@@ -532,6 +535,13 @@ export async function launchInstance(id, opts = {}) {
     openAccounts({ welcome: true });
     return false;
   }
+  // "Al iniciar el juego: pasar al modo Performance" (Rendimiento): el modo Performance abre el juego, este launcher
+  // se cierra y vuelve solo al terminar la partida. Solo para un Jugar común (sin servidor ni mundo al que entrar);
+  // si ese modo no puede con la instancia, se lanza acá como siempre.
+  if (store.settings?.afterLaunch === 'performance' && !Object.keys(opts).length) {
+    const handed = await api.invoke('launchmode:playLight', id).catch(() => false);
+    if (handed === true) return true;
+  }
   try {
     store.running[id] = { state: 'preparing' };
     store.emit('running', store.running);
@@ -672,6 +682,10 @@ export async function finishOnboarding() {
   await Promise.all([store.refreshSettings(), store.refreshAccounts(), store.refreshInstances()]);
   renderAccountChip();
   navigate('home');
+  // Recorrido guiado por lo esencial: se abre solo cuando no queda nada encima (features/tour.js).
+  import('./features/tour.js')
+    .then((m) => m.startAfterWelcome())
+    .catch((err) => console.warn('[tour]', err?.message || err));
 }
 
 function translateShell() {

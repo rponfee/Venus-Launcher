@@ -144,6 +144,35 @@ test('ediciones: instalada y portable de Windows; Linux sigue sin actualizacione
   assert.equal(latestYmlUrl(REPO), `https://github.com/${REPO}/releases/latest/download/latest.yml`);
 });
 
+test('Linux: el AppImage se actualiza solo con electron-updater; sin AppImage sigue sin actualizaciones', async () => {
+  const listeners = {};
+  let checks = 0;
+  const updater = {
+    on(name, fn) { listeners[name] = fn; },
+    removeListener() {},
+    checkForUpdates() { checks++; return Promise.resolve({}); },
+  };
+  const states = [];
+  const c = createController({ app: app('6.1.1'), updater, repository: REPO, platform: 'linux', appImage: true, notify: (s) => states.push(s), now: () => 99 });
+  assert.equal(c.status().status, 'idle');
+  assert.equal(c.status().edition, 'appimage');
+  assert.equal(c.status().portable, false); // no es "a mano": instala sola
+  assert.equal(c.status().downloadUrl, null);
+  assert.equal(updater.autoDownload, true);
+  assert.equal(updater.autoInstallOnAppQuit, true);
+  assert.equal(updater.allowDowngrade, false);
+  await c.check();
+  assert.equal(checks, 1);
+  listeners['update-available']({ version: '6.2.0' });
+  listeners['update-downloaded']({ version: '6.2.0' });
+  assert.equal(c.status().status, 'ready');
+  assert.equal(c.status().version, '6.2.0');
+  // Sin el proveedor (no se pudo cargar electron-updater) queda como no disponible, no como otra plataforma
+  assert.equal(createController({ app: app(), updater: null, repository: REPO, platform: 'linux', appImage: true }).status().disabledReason, 'unavailable');
+  // Linux instalado de otra forma (carpeta suelta, paquete de la distro): sin actualizaciones propias
+  assert.equal(createController({ app: app(), updater, repository: REPO, platform: 'linux', appImage: false }).status().disabledReason, 'platform');
+});
+
 test('una beta recibe futuras betas sin permitir bajar a una versión anterior', () => {
   const updater = { on() {}, removeListener() {} };
   createController({ app: app('4.6.3-beta.3'), updater, repository: REPO, platform: 'win32' });

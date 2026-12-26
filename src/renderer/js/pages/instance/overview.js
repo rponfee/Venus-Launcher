@@ -77,7 +77,7 @@ function toolRow(tool) {
   const title = t(`instance.tool_${tool.key}`);
   return h(
     'button',
-    { class: 'ih-tool', type: 'button', onclick: tool.run },
+    { class: 'ih-tool', type: 'button', dataset: { tool: tool.key }, onclick: tool.run },
     h('span', { class: 'ih-tool-icon', 'aria-hidden': 'true' }, icon(tool.icon)),
     h('span', { class: 'ih-tool-text' }, h('span', { class: 'ih-tool-title', title }, title), h('span', { class: 'ih-tool-sub' }, t(`instance.tool_${tool.key}_sub`))),
     icon('chevronRight', 'ih-tool-chev'),

@@ -6,12 +6,14 @@ function register({ app, handle, send, onQuit }) {
   const pkg = require('../../../package.json');
   const repository = normalizeRepository(pkg.venusUpdates?.githubRepository);
   const portable = Boolean(process.env.PORTABLE_EXECUTABLE_DIR || process.env.PORTABLE_EXECUTABLE_FILE);
+  // En Linux solo el AppImage puede reemplazarse a sí mismo (APPIMAGE es la ruta del archivo que se está ejecutando).
+  const appImage = process.platform === 'linux' && Boolean(process.env.APPIMAGE);
   let updater = null;
-  if (app.isPackaged && !portable && process.platform === 'win32' && repository) {
+  if (app.isPackaged && !portable && (process.platform === 'win32' || appImage) && repository) {
     try { updater = require('electron-updater').autoUpdater; } catch { /* estado unavailable visible */ }
   }
   const controller = createController({
-    app, updater, repository, portable,
+    app, updater, repository, portable, appImage,
     fetchText: (url) => require('../core/http').getText(url, { retries: 1 }),
     notify: (state) => send('updater:state', state),
     isBusy: () => Object.values(require('../core/game').status()).some((g) => !g?.quiet) || require('../core/servers').hasRunning(),

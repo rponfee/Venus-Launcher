@@ -5,6 +5,8 @@
 // release, el mismo archivo que usa electron-updater, y si hay una versión nueva se avisa con el link para bajarla.
 // La de macOS va igual (sin firma de Apple, electron-updater no puede instalar): lee latest-mac.yml, que solo se sube
 // si la compilación de Mac salió bien, y el link baja VenusLauncher-mac.dmg.
+// En Linux solo se actualiza sola la edición AppImage: electron-updater baja el archivo nuevo (verifica su sha512
+// contra latest-linux.yml de la release) y reemplaza el AppImage al cerrar. Otras formas de instalar quedan sin esto.
 function latestYmlUrl(repository, platform = 'win32') {
   return `https://github.com/${repository}/releases/latest/download/${platform === 'darwin' ? 'latest-mac.yml' : 'latest.yml'}`;
 }
@@ -34,14 +36,15 @@ function normalizeRepository(value) {
   return repository;
 }
 
-function createController({ app, updater, repository, portable = false, fetchText = null, platform = process.platform, notify = () => {}, isBusy = () => false, now = Date.now }) {
+function createController({ app, updater, repository, portable = false, appImage = false, fetchText = null, platform = process.platform, notify = () => {}, isBusy = () => false, now = Date.now }) {
   repository = normalizeRepository(repository);
   const mac = platform === 'darwin';
   // Sin instalación automática (portable o macOS): solo avisa y abre la descarga.
   const manual = Boolean(portable) || mac;
+  const linuxAuto = platform === 'linux' && Boolean(appImage);
   let disabledReason = null;
   if (!app.isPackaged) disabledReason = 'development';
-  else if (platform !== 'win32' && !mac) disabledReason = 'platform';
+  else if (platform !== 'win32' && !mac && !linuxAuto) disabledReason = 'platform';
   else if (!repository) disabledReason = 'unconfigured';
   else if (manual ? !fetchText : !updater) disabledReason = 'unavailable';
 
@@ -56,7 +59,7 @@ function createController({ app, updater, repository, portable = false, fetchTex
     releasesUrl: repository ? `https://github.com/${repository}/releases` : null,
     // portable: true = se actualiza a mano (la interfaz avisa y ofrece la descarga). edition dice cuál es.
     portable: manual,
-    edition: mac ? 'mac' : portable ? 'portable' : 'installed',
+    edition: mac ? 'mac' : portable ? 'portable' : linuxAuto ? 'appimage' : 'installed',
     downloadUrl: manual && repository ? manualDownloadUrl(repository, platform) : null,
     error: null,
   };

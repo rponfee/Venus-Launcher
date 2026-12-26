@@ -20,7 +20,7 @@ export default {
   error: "Kan niet op updates controleren of de update downloaden. Controleer je verbinding en probeer het opnieuw.",
   disabled: "Automatische updates zijn niet beschikbaar.",
   disabledDevelopment: "Automatische updates zijn ingeschakeld in de geïnstalleerde versie.",
-  disabledPlatform: "Automatische updates zijn beschikbaar voor de Windows-installatie.",
+  disabledPlatform: "Automatische updates zijn beschikbaar voor de Windows-installatie en voor de Linux-AppImage.",
   disabledUnconfigured: "Voor deze build is nog geen updatekanaal ingesteld.",
   disabledUnavailable: "Het updateonderdeel is niet beschikbaar in deze build.",
   progressLabel: "Update downloaden",

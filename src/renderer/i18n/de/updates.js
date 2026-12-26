@@ -20,7 +20,7 @@ export default {
   error: "Die Suche nach Updates oder der Download ist fehlgeschlagen. Prüfe deine Verbindung und versuche es erneut.",
   disabled: "Automatische Updates sind nicht verfügbar.",
   disabledDevelopment: "Automatische Updates sind in der installierten Version aktiviert.",
-  disabledPlatform: "Automatische Updates sind für die Windows-Installation verfügbar.",
+  disabledPlatform: "Automatische Updates sind für die Windows-Installation und das Linux-AppImage verfügbar.",
   disabledUnconfigured: "Für diesen Build wurde noch kein Update-Kanal eingerichtet.",
   disabledUnavailable: "Die Update-Komponente ist in diesem Build nicht verfügbar.",
   progressLabel: "Update-Download",

@@ -80,6 +80,42 @@ function compareTable(a, b) {
   );
 }
 
+// ---------- Antes y después de optimizar ----------
+// modules/perfhistory.js compara las partidas de la instancia a cada lado de la última vez que se le aplicó Optimizar.
+const benchLabel = (key) => (key === 'low1' ? `${T('histMetric_fps')} · ${T('histLow1')}` : T(`histMetric_${key}`));
+const benchValue = (key, v) => fmtValue(key === 'low1' ? 'fps' : key, v);
+function benchChange(r) {
+  if (r.diff === null) return h('td', {}, '—');
+  const sign = r.diff > 0 ? '+' : '';
+  const amount = r.key === 'ram' ? `${sign}${fmtNumber(Math.round(r.diff))} MB` : r.key === 'cpu' ? `${sign}${r.diff} %` : `${sign}${r.diff}`;
+  // La palabra acompaña al color: mejor, peor o sin cambio.
+  const word = r.better === null ? T('benchSame') : r.better ? T('benchBetter') : T('benchWorse');
+  return h('td', { class: r.better === null ? '' : r.better ? 'dt-bench-good' : 'dt-bench-bad' }, `${amount}${r.pct === null ? '' : ` (${r.pct > 0 ? '+' : ''}${r.pct} %)`} · ${word}`);
+}
+function benchCard(name, data) {
+  const head = h(
+    'div',
+    { class: 'dt-bench-head' },
+    h('div', { class: 'dt-bench-title' }, icon('chart'), T('benchTitle')),
+    h('div', { class: 'small muted' }, T('benchSub', { name, date: fmtDate(data.mark.at, DATE_ROW) })),
+  );
+  if (!data.rows.length) {
+    return h('div', { class: 'card dt-bench-card' }, head, h('div', { class: 'notice info' }, icon('info'), h('div', {}, T(data.before.sessions ? 'benchNeedAfter' : 'benchNeedBefore'))));
+  }
+  return h(
+    'div',
+    { class: 'card dt-bench-card' },
+    head,
+    h(
+      'table',
+      { class: 'dt-table' },
+      h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, T('histMetricCol')), h('th', { scope: 'col' }, T('benchBefore')), h('th', { scope: 'col' }, T('benchAfter')), h('th', { scope: 'col' }, T('histDiff')))),
+      h('tbody', {}, data.rows.map((r) => h('tr', {}, h('th', { scope: 'row' }, benchLabel(r.key)), h('td', {}, benchValue(r.key, r.before)), h('td', {}, benchValue(r.key, r.after)), benchChange(r)))),
+    ),
+    h('div', { class: 'small muted' }, T('benchCount', { before: data.before.sessions, after: data.after.sessions })),
+  );
+}
+
 const fpsNotice = () => h('div', { class: 'notice info dt-fps-note' }, icon('info'), h('div', {}, h('strong', {}, T('histFpsNone')), h('div', { class: 'small' }, T('histFpsWhy'))));
 
 export function historyView() {
@@ -90,7 +126,20 @@ export function historyView() {
   const record = h('div', { class: 'card toggle-row', style: { padding: '16px 20px' } },
     h('div', { class: 'tr-text' }, h('div', { class: 'tr-title' }, T('histRecord')), h('div', { class: 'tr-sub' }, T('histRecordText'))),
     switchEl(store.settings?.perfhistory?.enabled !== false, (enabled) => store.setSettings({ perfhistory: { enabled } }).catch((err) => fail(T('saveError'), err)), T('histRecord')));
-  const root = h('div', { class: 'dt-hist' }, record, toolbar, h('div', { class: 'dt-hist-main' }, list, panel));
+  const bench = h('div', { class: 'dt-bench' });
+  const root = h('div', { class: 'dt-hist' }, record, toolbar, bench, h('div', { class: 'dt-hist-main' }, list, panel));
+
+  // La tarjeta sigue a la instancia filtrada o, sin filtro, a la de la partida elegida.
+  let benchToken = 0;
+  async function drawBench() {
+    const token = ++benchToken;
+    const sessions = state.sessions || [];
+    const id = state.filter || sessions.find((s) => s.id === state.selected)?.instanceId;
+    let data = null;
+    if (id) data = await api.invoke('perfhistory:benchmark', id).catch(() => null);
+    if (!state.alive || token !== benchToken) return;
+    mount(bench, data ? benchCard(sessions.find((s) => s.instanceId === id)?.instanceName || id, data) : null);
+  }
 
   const visible = () => (state.sessions || []).filter((s) => !state.filter || s.instanceId === state.filter);
 
@@ -109,6 +158,7 @@ export function historyView() {
       selectEl(options, state.filter, (v) => {
         state.filter = v;
         drawList();
+        drawBench();
       }),
       h('span', { class: 'small muted spacer' }, T('histHint')),
       state.sessions?.length
@@ -154,6 +204,7 @@ export function historyView() {
           state.compare = [];
           drawList();
           drawPanel();
+          drawBench();
         },
         onkeydown: (e) => {
           if (e.key !== 'Enter' || e.target !== e.currentTarget) return;
@@ -292,11 +343,12 @@ export function historyView() {
       mount(root, record, h('div', { class: 'card flat' }, emptyState('activity', T('histEmpty'), T('histEmptyText'))));
       return;
     }
-    if (!root.contains(list)) mount(root, record, toolbar, h('div', { class: 'dt-hist-main' }, list, panel));
+    if (!root.contains(list)) mount(root, record, toolbar, bench, h('div', { class: 'dt-hist-main' }, list, panel));
     if (!state.selected || !sessions.some((s) => s.id === state.selected)) state.selected = sessions[0].id;
     state.compare = state.compare.filter((id) => sessions.some((s) => s.id === id));
     drawList();
     drawPanel();
+    drawBench();
   }
 
   mount(list, skeleton('list', { rows: 4 }));

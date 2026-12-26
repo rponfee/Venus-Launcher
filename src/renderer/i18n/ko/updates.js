@@ -20,7 +20,7 @@ export default {
   error: "업데이트를 확인하거나 다운로드하지 못했습니다. 연결을 확인하고 다시 시도하세요.",
   disabled: "자동 업데이트를 사용할 수 없습니다.",
   disabledDevelopment: "자동 업데이트는 설치 버전에서 활성화됩니다.",
-  disabledPlatform: "자동 업데이트는 Windows 설치 버전에서 사용할 수 있습니다.",
+  disabledPlatform: "자동 업데이트는 Windows 설치 버전과 Linux AppImage에서 사용할 수 있습니다.",
   disabledUnconfigured: "이 빌드에는 업데이트 채널이 아직 설정되지 않았습니다.",
   disabledUnavailable: "이 빌드에서는 업데이트 구성 요소를 사용할 수 없습니다.",
   progressLabel: "업데이트 다운로드",

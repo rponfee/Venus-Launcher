@@ -104,6 +104,12 @@ async function handle(a) {
     }
     return;
   }
+  if (a.kind === 'pack') {
+    // La vista previa del código ya muestra qué trae y pide confirmar antes de crear nada.
+    const { openImportCode } = await import('../share.js');
+    await openImportCode(a.code);
+    return;
+  }
   if (a.kind === 'instance') {
     if (!store.instances.length) await store.refreshInstances().catch(() => {});
     const inst = store.instances.find((i) => i.id === a.id);
