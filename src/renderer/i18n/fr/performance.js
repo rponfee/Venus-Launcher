@@ -36,6 +36,8 @@ export default {
   afterLaunch_keep: "Laisser le launcher ouvert",
   afterLaunch_minimize: "Réduire le launcher",
   afterLaunch_hide: "Le masquer jusqu'à la fermeture du jeu",
+  afterLaunch_performance: "Passer en mode Performance (libère de la mémoire)",
+  afterLaunchLightHint: "Avec « Passer en mode Performance », le launcher se ferme, le mode Performance lance le jeu et ce launcher se rouvre à la fin de la partie. Pendant cette partie, il n’y a ni Discord, ni historique de performances, ni diagnostic de plantage.",
   windowWidth: "Largeur de la fenêtre",
   windowHeight: "Hauteur de la fenêtre",
   windowAuto: "Automatique",

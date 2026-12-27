@@ -20,7 +20,7 @@ export default {
   error: 'No se pudo buscar o descargar la actualización. Comprobá tu conexión y volvé a intentarlo.',
   disabled: 'Las actualizaciones automáticas no están disponibles.',
   disabledDevelopment: 'Las actualizaciones automáticas se habilitan en la versión instalada.',
-  disabledPlatform: 'Las actualizaciones automáticas están disponibles para la instalación de Windows.',
+  disabledPlatform: "Las actualizaciones automáticas están disponibles para la instalación de Windows y para el AppImage de Linux.",
   disabledUnconfigured: 'Esta compilación todavía no tiene un canal de actualizaciones configurado.',
   disabledUnavailable: 'El componente de actualización no está disponible en esta compilación.',
   progressLabel: 'Descarga de la actualización',

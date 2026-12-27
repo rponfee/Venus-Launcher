@@ -9,7 +9,7 @@ module.exports = {
   errApi: "Le cloud a renvoyé une erreur ({status}) : {detail}",
   errDenied: "Le cloud a refusé l'opération.",
   errNotFound: "Fichier introuvable dans le cloud.",
-  errQuota: "Le cloud a refusé l'envoi : vous avez probablement atteint la limite d'espace (2 GB par compte). Supprimez d'anciennes sauvegardes et réessayez.",
+  errQuota: "Le cloud a refusé l’envoi : vous avez atteint la limite d’espace de votre compte ou le cloud de Venus est plein. Supprimez d’anciennes sauvegardes et réessayez.",
   errPartTooLarge: "Le cloud n'a pas pu enregistrer une partie du monde. Réessayez plus tard.",
   errRace: "Un autre PC a envoyé une nouvelle sauvegarde pendant que vous envoyiez celle-ci. Examinez le conflit et choisissez laquelle conserver.",
   errGameRunning: "Fermez le jeu avant de synchroniser les mondes de cette instance.",

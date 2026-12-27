@@ -20,7 +20,7 @@ export default {
   error: "Impossibile cercare o scaricare l’aggiornamento. Controlla la connessione e riprova.",
   disabled: "Gli aggiornamenti automatici non sono disponibili.",
   disabledDevelopment: "Gli aggiornamenti automatici sono attivi nella versione installata.",
-  disabledPlatform: "Gli aggiornamenti automatici sono disponibili per l’installazione Windows.",
+  disabledPlatform: "Gli aggiornamenti automatici sono disponibili per l’installazione Windows e per l’AppImage Linux.",
   disabledUnconfigured: "Questa build non ha ancora un canale di aggiornamento configurato.",
   disabledUnavailable: "Il componente di aggiornamento non è disponibile in questa build.",
   progressLabel: "Download dell’aggiornamento",

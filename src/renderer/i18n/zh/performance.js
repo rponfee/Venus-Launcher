@@ -34,6 +34,8 @@ export default {
   afterLaunch_keep: "保持启动器打开",
   afterLaunch_minimize: "最小化启动器",
   afterLaunch_hide: "隐藏，直到游戏关闭",
+  afterLaunch_performance: "切换到 Performance 模式（释放内存）",
+  afterLaunchLightHint: "选择“切换到 Performance 模式”后，启动器会关闭，由 Performance 模式启动游戏，游戏结束后本启动器会重新打开。该次游戏期间没有 Discord、性能记录和崩溃诊断。",
   windowWidth: "窗口宽度",
   windowHeight: "窗口高度",
   windowAuto: "自动",

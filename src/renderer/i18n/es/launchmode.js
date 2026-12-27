@@ -1,0 +1,20 @@
+// Modo Performance: tarjeta de Ajustes > General y avisos del cambio de modo (features/launchmode.js)
+export default {
+  cardTitle: 'Modo Performance',
+  cardSub: 'Una versión liviana de Venus Launcher, hecha para abrir al instante y jugar usando muy poca memoria. Usa tus mismas cuentas, instancias y carpeta de datos.',
+  pointPlay: 'Elegís una instancia ya instalada y jugás: vanilla, Fabric, Quilt, Forge o NeoForge.',
+  pointShared: 'El tiempo jugado y tus partidas se registran igual que acá.',
+  pointBack: 'Volvés a este modo cuando quieras con su botón «Modo Calidad».',
+  cardNote: 'Instalar versiones y mods, los amigos, las skins y el resto de las funciones siguen en este modo (Calidad). Al cambiar, el launcher se cierra y se abre el modo Performance; la próxima vez se abre el último modo que usaste.',
+  switchBtn: 'Cambiar al modo Performance',
+  confirmTitle: '¿Cambiar al modo Performance?',
+  confirmText: 'Venus Launcher se va a cerrar y se va a abrir el modo Performance. Para volver, usá su botón «Modo Calidad».',
+  confirmOk: 'Cambiar',
+  switchFailed: 'No se pudo cambiar de modo',
+  noticePerfFailedTitle: 'El modo Performance no pudo abrirse',
+  noticePerfFailedText: 'No logró mostrar su ventana en este equipo, así que seguís en el modo Calidad.',
+  noticeHandoverFailedTitle: 'Volviste al modo Calidad',
+  noticeHandoverFailedText: 'El modo Performance no llegó a abrirse la última vez. Podés probar de nuevo desde Ajustes > General.',
+  noticeUpdateCheckTitle: 'Abrimos el modo Calidad para buscar actualizaciones',
+  noticeUpdateCheckText: 'Hace más de una semana que no lo abrías, y es este modo el que actualiza el launcher. La próxima vez vuelve a abrirse el modo Performance.',
+};

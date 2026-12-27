@@ -36,6 +36,8 @@ export default {
   afterLaunch_keep: "De launcher open laten",
   afterLaunch_minimize: "De launcher minimaliseren",
   afterLaunch_hide: "Verbergen tot het spel wordt gesloten",
+  afterLaunch_performance: "Naar Performance-modus wisselen (maakt geheugen vrij)",
+  afterLaunchLightHint: "Met ‘Naar Performance-modus wisselen’ sluit de launcher, start de Performance-modus het spel en opent deze launcher weer na de sessie. In die sessie is er geen Discord, prestatiegeschiedenis of crashdiagnose.",
   windowWidth: "Breedte van het venster",
   windowHeight: "Hoogte van het venster",
   windowAuto: "Automatisch",

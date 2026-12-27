@@ -39,6 +39,8 @@ export default {
   afterLaunch_keep: 'Keep the launcher open',
   afterLaunch_minimize: 'Minimize the launcher',
   afterLaunch_hide: 'Hide it until the game closes',
+  afterLaunch_performance: "Switch to Performance mode (frees memory)",
+  afterLaunchLightHint: "With “Switch to Performance mode” the launcher closes, Performance mode opens the game and this launcher reopens when the session ends. That session has no Discord, performance history or crash diagnosis.",
   windowWidth: 'Window width',
   windowHeight: 'Window height',
   windowAuto: 'Automatic',

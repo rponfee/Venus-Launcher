@@ -20,7 +20,7 @@ export default {
   error: "Não foi possível buscar ou baixar a atualização. Verifique sua conexão e tente novamente.",
   disabled: "As atualizações automáticas estão indisponíveis.",
   disabledDevelopment: "As atualizações automáticas são habilitadas na versão instalada.",
-  disabledPlatform: "As atualizações automáticas estão disponíveis para a instalação do Windows.",
+  disabledPlatform: "As atualizações automáticas estão disponíveis para a instalação do Windows e para o AppImage do Linux.",
   disabledUnconfigured: "Esta compilação ainda não tem um canal de atualizações configurado.",
   disabledUnavailable: "O componente de atualização está indisponível nesta compilação.",
   progressLabel: "Download da atualização",

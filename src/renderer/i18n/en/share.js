@@ -45,6 +45,9 @@ export default {
   codeAria: 'Code {code}',
   copyCode: 'Copy the code',
   codeCopied: 'Code copied',
+  link: "Link",
+  copyLink: "Copy link",
+  linkCopied: "Link copied",
   codePlaceholder: 'PACK-XXXXXX',
   codeLabel: 'Modpack code',
 

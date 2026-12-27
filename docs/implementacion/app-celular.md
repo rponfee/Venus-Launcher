@@ -102,14 +102,14 @@ Los pasos exactos están en orden. Los archivos de configuración de los pasos 3
 
 1. **Claves.** `node supabase/functions/push-notify/generar-claves.mjs` imprime el `supabase secrets set` y el `select` del paso 4. Corré el `secrets set`. Opcional: `supabase secrets set VENUS_PUSH_SUBJECT=mailto:<tu mail>` (si no, usa la dirección del repositorio).
 2. **Migración.** Aplicá el SQL explícito de `0035_app_celular.sql` mediante SQL Editor cuando esté autorizado. No usar `supabase db push` para seleccionar solo esa migración: intentaría aplicar también otras pendientes. Puede funcionar sin 0028–0034, pero la integración de 4.5.0 prepara el conjunto en orden y debe conservar `media-share`. Nunca agregar `net` a los esquemas expuestos.
-3. **Función.** `supabase functions deploy push-notify --no-verify-jwt --project-ref dzchklzaxyygbvfpagvx`. Va sin verificación de JWT porque la llama la base con su secreto y la app pide la clave pública sin sesión. `supabase/config.toml` ya incluye `[functions.push-notify]` con `verify_jwt = false`, junto con la configuración previa de `stripe-webhook`. Esto solo prepara un despliegue futuro.
-4. **Disparo.** En el SQL Editor: `select private.push_configure('https://dzchklzaxyygbvfpagvx.supabase.co/functions/v1/push-notify', '<el mismo VENUS_PUSH_SECRET>');`
+3. **Función.** `supabase functions deploy push-notify --no-verify-jwt --project-ref zewvdxafemokzheooyca`. Va sin verificación de JWT porque la llama la base con su secreto y la app pide la clave pública sin sesión. `supabase/config.toml` ya incluye `[functions.push-notify]` con `verify_jwt = false`, junto con la configuración previa de `stripe-webhook`. Esto solo prepara un despliegue futuro.
+4. **Disparo.** En el SQL Editor: `select private.push_configure('https://zewvdxafemokzheooyca.supabase.co/functions/v1/push-notify', '<el mismo VENUS_PUSH_SECRET>');`
 5. **Cabeceras.** `web/_headers` y `web/_redirects` ya están integrados localmente. Netlify solo lee los de la raíz de lo publicado (`web/app/_headers` vale únicamente si `web/app` se publica como sitio aparte):
 
    `web/_headers`:
    ```
    /app/*
-     Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://dzchklzaxyygbvfpagvx.supabase.co https://*.klipy.com; media-src https://dzchklzaxyygbvfpagvx.supabase.co; font-src 'self'; connect-src 'self' https://dzchklzaxyygbvfpagvx.supabase.co wss://dzchklzaxyygbvfpagvx.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+     Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://zewvdxafemokzheooyca.supabase.co https://*.klipy.com; media-src https://zewvdxafemokzheooyca.supabase.co; font-src 'self'; connect-src 'self' https://zewvdxafemokzheooyca.supabase.co wss://zewvdxafemokzheooyca.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
      X-Content-Type-Options: nosniff
      X-Frame-Options: DENY
      Referrer-Policy: no-referrer

@@ -18,7 +18,7 @@ const WINDOWS_ONLY = Object.freeze({
   windowsIntegration: 'accesos del escritorio y del menú Inicio (modules/windowsIntegration)',
   desktopShortcuts: 'accesos directos .lnk por instancia (modules/shortcuts.js)',
   capture: 'clips y capturas: la ventana del juego se busca con Win32 (modules/capture/window-find.js)',
-  autoInstallUpdates: 'electron-updater solo instala versiones firmadas de Windows (modules/updater)',
+  autoInstallUpdates: 'instalador de Windows; en Linux también se actualiza solo el AppImage, y eso lo decide modules/updater, no esta lista',
   systemAudioShare: 'sonido del equipo al compartir pantalla (loopback de Windows)',
 });
 

@@ -99,3 +99,12 @@
   .dt-hist-main { grid-template-columns: minmax(0, 1fr); }
   .dt-hist-list { max-height: 240px; }
 }
+
+/* Antes y después de optimizar (pages/performance/history.js) */
+.dt-bench:empty { display: none; }
+.dt-bench-card { display: grid; gap: var(--sp-3); padding: var(--sp-4) var(--sp-5); }
+.dt-bench-head { display: grid; gap: var(--sp-1); }
+.dt-bench-title { display: flex; align-items: center; gap: var(--sp-2); font-weight: 700; color: var(--text); }
+.dt-bench-title svg { width: 16px; height: 16px; color: var(--accent); }
+.dt-table td.dt-bench-good { color: var(--good-text); }
+.dt-table td.dt-bench-bad { color: var(--bad-text); }

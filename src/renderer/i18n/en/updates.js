@@ -20,7 +20,7 @@ export default {
   error: 'Could not check for or download the update. Check your connection and try again.',
   disabled: 'Automatic updates are unavailable.',
   disabledDevelopment: 'Automatic updates are enabled in the installed version.',
-  disabledPlatform: 'Automatic updates are available for the Windows installation.',
+  disabledPlatform: "Automatic updates are available for the Windows installation and for the Linux AppImage.",
   disabledUnconfigured: 'This build does not have an update channel configured yet.',
   disabledUnavailable: 'The update component is unavailable in this build.',
   progressLabel: 'Update download',

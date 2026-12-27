@@ -20,7 +20,7 @@ export default {
   error: "Güncelleme kontrol edilemedi veya indirilemedi. Bağlantınızı kontrol edip tekrar deneyin.",
   disabled: "Otomatik güncellemeler kullanılamıyor.",
   disabledDevelopment: "Otomatik güncellemeler kurulu sürümde etkindir.",
-  disabledPlatform: "Otomatik güncellemeler Windows kurulumu için kullanılabilir.",
+  disabledPlatform: "Otomatik güncellemeler Windows kurulumu ve Linux AppImage için kullanılabilir.",
   disabledUnconfigured: "Bu derleme için henüz bir güncelleme kanalı yapılandırılmamış.",
   disabledUnavailable: "Güncelleme bileşeni bu derlemede kullanılamıyor.",
   progressLabel: "Güncelleme indirmesi",

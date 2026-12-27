@@ -54,6 +54,14 @@ function splitArgs(str) {
   return out;
 }
 
+// Megabytes y pixeles: enteros mayores que cero. Un decimal se trunca (la interfaz puede guardar 1280.5 y ni Java
+// ni Minecraft aceptan "-Xmx4096.5M" o "--width 1280.5"); lo que no es un numero o un texto numerico mayor que
+// cero cuenta como "sin dato" (0). Es la misma regla que usa el modo Performance (native/venus-core, settings.rs).
+function wholeNumber(value) {
+  const n = Math.trunc(typeof value === 'number' || typeof value === 'string' ? Number(value) : NaN);
+  return Number.isFinite(n) && n > 0 ? Math.min(n, 0xffffffff) : 0;
+}
+
 // ZGC: produccion desde Java 15; generacional opcional en 21-22 y unico modo desde 23
 // (en 24+ -XX:+ZGenerational ya no existe y puede impedir que arranque).
 function zgcFlags(javaMajor) {
@@ -144,7 +152,7 @@ async function buildCommand(opts) {
   const jar = paths.versionJar(resolved.id);
   classpath.push((await exists(jar)) ? jar : minecraft.clientJarPath(resolved));
 
-  const win = opts.window || {};
+  const win = { width: wholeNumber(opts.window?.width), height: wholeNumber(opts.window?.height), fullscreen: Boolean(opts.window?.fullscreen) };
   const qp = opts.quickPlay || {};
   const quickPlay = supportsQuickPlay(resolved);
   const features = {
@@ -191,7 +199,7 @@ async function buildCommand(opts) {
   if (!jvm.some((a) => a.includes('${classpath}'))) jvm = [...legacyJvmArgs(resolved), ...jvm];
   jvm = jvm.map((a) => substitute(a, vars));
 
-  const mem = opts.memory || {};
+  const mem = { min: wholeNumber(opts.memory?.min), max: wholeNumber(opts.memory?.max) };
   const min = Math.max(256, Math.min(mem.min || 1024, mem.max || 4096));
   const max = Math.max(min, mem.max || 4096);
   const extra = [
@@ -302,4 +310,4 @@ function spawnGame(cmd, { onLine, onExit } = {}) {
   return child;
 }
 
-module.exports = { buildCommand, spawnGame, splitArgs, LogParser, AIKAR_FLAGS, CONSOLE_UTF8, VANILLA_G1, gcArgs, sanitizeForJava, legacyJvmArgs };
+module.exports = { buildCommand, spawnGame, splitArgs, wholeNumber, LogParser, AIKAR_FLAGS, CONSOLE_UTF8, VANILLA_G1, gcArgs, sanitizeForJava, legacyJvmArgs };

@@ -6,7 +6,7 @@ const path = require('path');
 const { pathToFileURL } = require('url');
 
 const load = () => import(pathToFileURL(path.join(__dirname, '..', 'gallery-logic.js')).href);
-const PROJECT = 'https://dzchklzaxyygbvfpagvx.supabase.co';
+const PROJECT = 'https://zewvdxafemokzheooyca.supabase.co';
 const GOOD = `${PROJECT}/storage/v1/object/sign/clips/11111111-2222-3333-4444-555555555555/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee.webm?token=aa.bb-cc_dd`;
 
 test('solo links firmados de clips del Storage del launcher', async () => {
@@ -14,11 +14,11 @@ test('solo links firmados de clips del Storage del launcher', async () => {
   assert.equal(safeClipUrl(GOOD, PROJECT), GOOD);
   for (const bad of [
     'https://evil.example/x.webm',
-    'http://dzchklzaxyygbvfpagvx.supabase.co/storage/v1/object/sign/clips/a/b.webm?token=x',
+    'http://zewvdxafemokzheooyca.supabase.co/storage/v1/object/sign/clips/a/b.webm?token=x',
     `${PROJECT}/storage/v1/object/public/clips/a/b.webm`,
     `${PROJECT}/storage/v1/object/sign/screenshots/a/b.png?token=x`,
     `${PROJECT}/storage/v1/object/sign/clips/a/b/c.webm?token=x`,
-    `https://x:y@dzchklzaxyygbvfpagvx.supabase.co/storage/v1/object/sign/clips/a/b.webm?token=x`,
+    `https://x:y@zewvdxafemokzheooyca.supabase.co/storage/v1/object/sign/clips/a/b.webm?token=x`,
     `https://otro.supabase.co/storage/v1/object/sign/clips/a/b.webm?token=x`,
     'javascript:alert(1)',
     'file:///C:/x.webm',

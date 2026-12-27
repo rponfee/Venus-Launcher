@@ -9,7 +9,7 @@ module.exports = {
   errApi: "Il cloud ha risposto con un errore ({status}): {detail}",
   errDenied: "Il cloud ha rifiutato l'operazione.",
   errNotFound: "File non trovato nel cloud.",
-  errQuota: "Il cloud ha rifiutato il caricamento: probabilmente hai raggiunto il limite di spazio (2 GB per account). Elimina le copie vecchie e riprova.",
+  errQuota: "Il cloud ha rifiutato il caricamento: hai raggiunto il limite di spazio del tuo account o il cloud di Venus è pieno. Elimina le copie vecchie e riprova.",
   errPartTooLarge: "Il cloud non è riuscito a salvare una parte del mondo. Riprova più tardi.",
   errRace: "Un altro PC ha caricato una copia più recente mentre stavi caricando questa. Controlla il conflitto e scegli quale conservare.",
   errGameRunning: "Chiudi il gioco prima di sincronizzare i mondi di questa istanza.",

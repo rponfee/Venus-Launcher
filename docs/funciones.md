@@ -446,7 +446,7 @@ Guardan el estado de la instancia (mods, configuraciones, opciones y, si querés
 
 ### Compartir
 
-"Pasame tu setup": **Compartir** crea un código `PACK-XXXXXX` para que un amigo arme una instancia idéntica. Solo viaja la lista de mods (se bajan de Modrinth o CurseForge) y las configuraciones de texto chicas, nunca tus archivos; lo que no está en esas páginas queda listado para conseguirlo a mano. Como **grupo**, cada vez que publicás una revisión los miembros la reciben solos (al abrir el launcher, cada 15 minutos y al cerrar el juego), respetando los mods propios de cada uno. Tu amigo lo importa con **Versiones → Importar → Usar código**, pegando el código con **Ctrl+V** en cualquier parte del launcher o desde la invitación que le mandás.
+"Pasame tu setup": **Compartir** crea un código `PACK-XXXXXX` para que un amigo arme una instancia idéntica. Solo viaja la lista de mods (se bajan de Modrinth o CurseForge) y las configuraciones de texto chicas, nunca tus archivos; lo que no está en esas páginas queda listado para conseguirlo a mano. Como **grupo**, cada vez que publicás una revisión los miembros la reciben solos (al abrir el launcher, cada 15 minutos y al cerrar el juego), respetando los mods propios de cada uno. Tu amigo lo importa con **Versiones → Importar → Usar código**, pegando el código con **Ctrl+V** en cualquier parte del launcher o desde la invitación que le mandás. Junto al código está **Link**: copia `venus://pack/PACK-XXXXXX`, que al abrirse en la PC de tu amigo le muestra la misma vista previa (pegar el link dentro del launcher también sirve).
 
 - Necesita: cuenta de Venus (los dos).
 
@@ -454,7 +454,7 @@ Guardan el estado de la instancia (mods, configuraciones, opciones y, si querés
 
 Copias de tus mundos y configuraciones en tu cuenta de Venus, para seguir jugando en otra PC. Con la sincronización automática, el mundo se sube al cerrar el juego y lo que cambió en otra PC se baja al abrir el launcher. Si hay cambios en los dos lados, te pregunta qué copia conservar; el mundo anterior va a la papelera.
 
-- Necesita: cuenta de Venus. Hay 2 GB por usuario y cada mundo puede pesar hasta 3,5 GB.
+- Necesita: cuenta de Venus. El espacio por cuenta lo fija el servidor de Venus (`private.storage_limits`, migración 0058): con el plan Free de Supabase son 50 MB de mundos por cuenta y 900 MB para todo el proyecto.
 
 ### Mundo con amigos
 

@@ -9,7 +9,7 @@ module.exports = {
   errApi: 'La nube respondió con un error ({status}): {detail}',
   errDenied: 'La nube rechazó la operación.',
   errNotFound: 'No se encontró el archivo en la nube.',
-  errQuota: 'La nube rechazó la subida: probablemente llegaste al límite de espacio (2 GB por cuenta). Borrá copias viejas e intentá de nuevo.',
+  errQuota: "La nube rechazó la subida: llegaste al límite de espacio de tu cuenta o la nube de Venus está llena. Borrá copias viejas e intentá de nuevo.",
   errPartTooLarge: 'La nube no pudo guardar una parte del mundo. Probá más tarde.',
   errRace: 'Otra PC subió una copia nueva mientras subías esta. Revisá el conflicto y elegí cuál conservar.',
   errGameRunning: 'Cerrá el juego antes de sincronizar los mundos de esta instancia.',

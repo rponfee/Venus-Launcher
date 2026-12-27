@@ -1,0 +1,22 @@
+[package]
+name = "venus-performance"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Venus Launcher X - modo Performance"
+
+[dependencies]
+venus-core = { path = "../venus-core" }
+# Render por software a proposito: sin contexto de GPU no se carga el driver grafico, que es lo que mas memoria suma.
+slint = { version = "1.19.1", default-features = false, features = ["std", "compat-1-2", "backend-winit", "renderer-software", "system-tray"] }
+
+[target.'cfg(unix)'.dependencies]
+# Señales: cierre de sesión (SIGTERM, SIGHUP) y el pedido de volver a mostrar la ventana (SIGUSR1).
+libc = "0.2"
+
+[features]
+# Solo para pruebas: VENUS_PERF_CAPTURA=<archivo.ppm> guarda una imagen de la ventana y sale (ver src/captura.rs).
+captura = []
+
+[build-dependencies]
+slint-build = "1.19.1"

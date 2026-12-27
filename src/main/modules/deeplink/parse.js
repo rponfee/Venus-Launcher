@@ -6,6 +6,7 @@
 //   venus://modpack/curseforge/<id>                      { kind: 'modpack', source: 'curseforge', modId, link }
 //   venus://server/<host[:puerto]>[?name=<nombre>]       { kind: 'server', host, port, address, name, lan, link }
 //   venus://instance/<id>                                { kind: 'instance', id, link }
+//   venus://pack/PACK-XXXXXX                             { kind: 'pack', code, link }   (código de Compartir)
 // Pruebas: node --test "src/main/modules/deeplink/test/"
 const net = require('net');
 
@@ -160,6 +161,15 @@ function parseInstance(segments) {
   return { kind: 'instance', id, link: `${SCHEME}instance/${id}` };
 }
 
+// Código de "Compartir" (features/share.js): mismo alfabeto que genera el servidor, sin letras que se confunden.
+const PACK_CODE = /^PACK-[A-HJ-NP-Z2-9]{6}$/;
+function parsePack(segments) {
+  if (segments.length !== 1) return null;
+  const code = segments[0].toUpperCase();
+  if (!PACK_CODE.test(code)) return null;
+  return { kind: 'pack', code, link: `${SCHEME}pack/${code}` };
+}
+
 function parseServerLink(segments, query) {
   if (segments.length !== 1) return null;
   const server = parseServer(segments[0]);
@@ -191,6 +201,8 @@ function parseLink(raw) {
       return parseServerLink(args, query);
     case 'instance':
       return parseInstance(args);
+    case 'pack':
+      return parsePack(args);
     default:
       return null;
   }

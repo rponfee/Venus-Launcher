@@ -40,6 +40,8 @@ export default {
   afterLaunch_keep: "Оставить лаунчер открытым",
   afterLaunch_minimize: "Свернуть лаунчер",
   afterLaunch_hide: "Скрыть до закрытия игры",
+  afterLaunch_performance: "Перейти в режим Performance (освобождает память)",
+  afterLaunchLightHint: "С вариантом «Перейти в режим Performance» лаунчер закрывается, режим Performance запускает игру, а после сеанса этот лаунчер открывается снова. В таком сеансе нет Discord, истории производительности и диагностики сбоев.",
   windowWidth: "Ширина окна",
   windowHeight: "Высота окна",
   windowAuto: "Автоматически",

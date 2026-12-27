@@ -13,7 +13,7 @@ const CONV_LUNA = '0b000000-0000-4000-8000-000000000001';
 const CONV_NICO = '0b000000-0000-4000-8000-000000000002';
 const STICKER = '0c000000-0000-4000-8000-000000000001';
 const STICKER_GONE = '0c000000-0000-4000-8000-000000000002';
-const BASE = 'https://dzchklzaxyygbvfpagvx.supabase.co';
+const BASE = 'https://zewvdxafemokzheooyca.supabase.co';
 
 const ago = (min, now) => new Date(now - min * 60_000).toISOString();
 const missing = (name) => ({ data: null, error: { code: 'PGRST202', message: `Could not find the function public.${name}`, status: 404 } });

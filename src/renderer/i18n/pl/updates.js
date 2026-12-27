@@ -20,7 +20,7 @@ export default {
   error: "Nie udało się sprawdzić ani pobrać aktualizacji. Sprawdź połączenie i spróbuj ponownie.",
   disabled: "Automatyczne aktualizacje są niedostępne.",
   disabledDevelopment: "Automatyczne aktualizacje są włączone w zainstalowanej wersji.",
-  disabledPlatform: "Automatyczne aktualizacje są dostępne w zainstalowanej wersji launchera dla systemu Windows.",
+  disabledPlatform: "Automatyczne aktualizacje są dostępne w zainstalowanej wersji launchera dla systemu Windows oraz w AppImage dla Linuksa.",
   disabledUnconfigured: "Ta kompilacja nie ma jeszcze skonfigurowanego kanału aktualizacji.",
   disabledUnavailable: "Składnik aktualizacji jest niedostępny w tej kompilacji.",
   progressLabel: "Pobieranie aktualizacji",

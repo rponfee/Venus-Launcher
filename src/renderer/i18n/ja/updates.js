@@ -20,7 +20,7 @@ export default {
   error: "アップデートの確認またはダウンロードができませんでした。接続を確認して、もう一度お試しください。",
   disabled: "自動アップデートは利用できません。",
   disabledDevelopment: "自動アップデートはインストール版で有効になります。",
-  disabledPlatform: "自動アップデートはWindowsのインストール版で利用できます。",
+  disabledPlatform: "自動アップデートは Windows のインストール版と Linux の AppImage で利用できます。",
   disabledUnconfigured: "このビルドにはアップデートチャンネルがまだ設定されていません。",
   disabledUnavailable: "このビルドではアップデート機能を利用できません。",
   progressLabel: "アップデートのダウンロード",

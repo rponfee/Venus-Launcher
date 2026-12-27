@@ -9,7 +9,7 @@ module.exports = {
   errApi: "Chmura zwróciła błąd ({status}): {detail}",
   errDenied: "Chmura odrzuciła operację.",
   errNotFound: "Nie znaleziono pliku w chmurze.",
-  errQuota: "Chmura odrzuciła przesyłanie: prawdopodobnie osiągnięto limit miejsca (2 GB na konto). Usuń stare kopie i spróbuj ponownie.",
+  errQuota: "Chmura odrzuciła przesyłanie: osiągnięto limit miejsca na koncie albo chmura Venus jest pełna. Usuń stare kopie i spróbuj ponownie.",
   errPartTooLarge: "Chmura nie mogła zapisać części świata. Spróbuj później.",
   errRace: "Inny komputer przesłał nową kopię w trakcie przesyłania tej. Sprawdź konflikt i wybierz, którą zachować.",
   errGameRunning: "Zamknij grę, zanim zsynchronizujesz światy tej instancji.",

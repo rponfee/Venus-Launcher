@@ -19,8 +19,8 @@ public final class BadgeCore {
 	public static final String CONFIG_FILE = "venus-badge.json";
 	static final Logger LOG = LoggerFactory.getLogger("Venus Badge");
 	// El proyecto de Supabase del launcher (src/main/core/cloud-defaults.js). La anon key es pública por diseño.
-	static final String DEFAULT_URL = "https://dzchklzaxyygbvfpagvx.supabase.co";
-	static final String DEFAULT_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR6Y2hrbHpheHl5Z2J2ZnBhZ3Z4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMxNDA2NDYsImV4cCI6MjEwODcxNjY0Nn0.OwCJ2uTTO0IXECEKhwPk3Qha-NRN7PXd_2v6VPzJyzg";
+	static final String DEFAULT_URL = "https://zewvdxafemokzheooyca.supabase.co";
+	static final String DEFAULT_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inpld3ZkeGFmZW1va3poZW9veWNhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgyOTgzMTUsImV4cCI6MjExMzg3NDMxNX0.vwYwqWi6OUpwxOGTF-5hOgzRYxsch5vXymy4wWBqh1E";
 	// Estilos de la insignia: cada uno es un carácter de uso privado (U+E000 en adelante, en este orden) que la fuente
 	// venusbadge:badge dibuja como el planeta (assets/venusbadge/font/badge.json; los genera scripts/make-badge-icon.py).
 	// gold = premium; nebula e ice se compran con Venus Points. Un estilo desconocido usa el de siempre.

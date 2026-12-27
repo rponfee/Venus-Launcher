@@ -85,6 +85,16 @@ async function ready() {
   }
 }
 
+// Link para pasar por chat: lo abre el launcher del otro (modules/deeplink) con la vista previa del código.
+export function packLink(code) {
+  return `venus://pack/${code}`;
+}
+// "venus://pack/PACK-AB12CD" -> "PACK-AB12CD"; cualquier otro texto queda igual.
+export function codeFromLink(text) {
+  const m = /^venus:\/\/pack\/(PACK-[A-Za-z0-9]{6})\/?$/i.exec(String(text || '').trim());
+  return m ? m[1] : String(text || '');
+}
+
 // "pack-ab12cd", " ab12cd " -> "PACK-AB12CD"
 export function normalizeCode(raw) {
   const s = String(raw || '')
@@ -283,6 +293,7 @@ function codeBox(code, { big = true } = {}) {
     { class: ['shr-code', big && 'big'] },
     h('span', { class: 'shr-code-text selectable priv', 'aria-label': t('share.codeAria', { code }) }, code),
     h('button', { class: 'btn sm', type: 'button', title: t('share.copyCode'), 'aria-label': t('share.copyCode'), onclick: () => copyText(code, t('share.codeCopied')) }, icon('copy'), t('share.copy')),
+    h('button', { class: 'btn sm', type: 'button', title: t('share.copyLink'), 'aria-label': t('share.copyLink'), onclick: () => copyText(packLink(code), t('share.linkCopied')) }, icon('link'), t('share.link')),
   );
 }
 
@@ -581,7 +592,7 @@ function isEditable(el) {
 
 function onPaste(e) {
   if (isEditable(e.target) || document.querySelector('.modal-backdrop') || document.body.classList.contains('onboarding')) return;
-  const text = (e.clipboardData?.getData('text') || '').trim();
+  const text = codeFromLink((e.clipboardData?.getData('text') || '').trim());
   if (text.length > 20) return;
   const code = normalizeCode(text);
   if (!CODE_RE.test(code) || !/PACK/i.test(text)) return;

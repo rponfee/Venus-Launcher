@@ -1,0 +1,19 @@
+[package]
+name = "venus-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Venus Launcher X - línea de comandos del modo Performance (binario `venus`)"
+
+[[bin]]
+name = "venus"
+path = "src/main.rs"
+
+[dependencies]
+venus-core = { path = "../venus-core" }
+# Solo para la salida `--json`; es la misma versión que ya usa el núcleo.
+serde_json = { version = "1", features = ["preserve_order"] }
+
+[target.'cfg(unix)'.dependencies]
+# Señales: Ctrl+C mientras hay una partida.
+libc = "0.2"

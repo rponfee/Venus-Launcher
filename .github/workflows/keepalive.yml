@@ -1,0 +1,30 @@
+# Mantiene despierto el proyecto de Supabase (plan gratis): Supabase pausa los proyectos sin actividad.
+# Hace una consulta de solo lectura con la clave publica del launcher (src/main/core/cloud-defaults.js).
+# GitHub desactiva los workflows programados tras 60 dias sin commits en el repo: si pasa, se reactiva desde Actions.
+name: Supabase keepalive
+
+on:
+  schedule:
+    - cron: '17 9,21 * * *' # dos veces por día (09:17 y 21:17 UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: src/main/core
+      - name: Consultar la nube
+        run: |
+          node -e "
+          const c = require('./src/main/core/cloud-defaults').config();
+          if (!c.configured) { console.error('La nube no esta configurada'); process.exit(1); }
+          fetch(c.url + '/rest/v1/featured_servers?select=id&limit=1', { headers: { apikey: c.anonKey, Authorization: 'Bearer ' + c.anonKey } })
+            .then((r) => { console.log('HTTP ' + r.status); if (!r.ok) process.exit(1); })
+            .catch((e) => { console.error(e.message); process.exit(1); });
+          "

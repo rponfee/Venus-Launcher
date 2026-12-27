@@ -1,0 +1,3 @@
+#!/bin/sh
+# Java de mentira para las pruebas: solo informa una versión, como `java -version`.
+echo 'openjdk version "1.8.0_392" 2026-01-20' >&2

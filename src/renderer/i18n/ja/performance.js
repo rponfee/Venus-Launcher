@@ -34,6 +34,8 @@ export default {
   afterLaunch_keep: "ランチャーを開いたままにする",
   afterLaunch_minimize: "ランチャーを最小化する",
   afterLaunch_hide: "ゲームが終了するまで非表示にする",
+  afterLaunch_performance: "Performance モードに切り替える（メモリを解放）",
+  afterLaunchLightHint: "「Performance モードに切り替える」を選ぶと、ランチャーが閉じて Performance モードがゲームを起動し、プレイ終了後にこのランチャーが再び開きます。そのプレイ中は Discord、パフォーマンス履歴、クラッシュ診断は使えません。",
   windowWidth: "ウィンドウの幅",
   windowHeight: "ウィンドウの高さ",
   windowAuto: "自動",

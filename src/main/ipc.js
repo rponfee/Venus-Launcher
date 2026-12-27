@@ -22,6 +22,7 @@ const secure = require('./core/secure');
 const i18n = require('./core/i18n');
 const modulesLoader = require('./modules-loader');
 const { writeJson, dirSize } = require('./core/util');
+const { relaunchArgs } = require('./modules/launchmode/args');
 
 const { t } = i18n;
 
@@ -121,10 +122,14 @@ function register({ getWindow }) {
   });
   handle('app:setDataDir', async (dir) => {
     await writeJson(path.join(app.getPath('userData'), 'venus-location.json'), { dataDir: dir || null });
+    // VENUS_DATA_DIR gana sobre venus-location.json (main.js, resolveDataDir) y el reinicio la hereda: si este
+    // launcher la recibió (por ejemplo, del modo Performance al volver), reiniciaría sobre la carpeta vieja.
+    delete process.env.VENUS_DATA_DIR;
     return true;
   });
   handle('app:relaunch', () => {
-    app.relaunch();
+    // Sin los argumentos del traspaso entre modos: no hay a quién esperar ni aviso que repetir.
+    app.relaunch({ args: relaunchArgs(process.argv) });
     app.exit(0);
   });
   handle('app:dataUsage', async () => {

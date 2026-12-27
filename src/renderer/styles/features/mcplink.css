@@ -1,0 +1,57 @@
+/* Claude y ChatGPT (MCP): tarjeta de Ajustes > Inteligencia artificial (js/features/mcplink.js). */
+
+.mcl-body {
+  display: grid;
+  gap: var(--sp-3);
+  margin-top: var(--sp-3);
+}
+.mcl-title {
+  margin-top: var(--sp-2);
+  font-weight: 700;
+  color: var(--text);
+}
+.mcl-clients {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 0 var(--sp-4);
+  background: var(--card-bg-flat);
+}
+.mcl-client .badge svg {
+  width: 13px;
+  height: 13px;
+}
+
+.mcl-cmd {
+  display: grid;
+  gap: var(--sp-1);
+}
+.mcl-cmd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+.mcl-cmd-label {
+  font-size: var(--fs-sm);
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.mcl-code {
+  display: block;
+  margin: 0;
+  padding: var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-s);
+  background: var(--well-bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* El selector de sistema ocupa lo que mide, no todo el ancho de la tarjeta. */
+.mcl-body .segmented {
+  justify-self: start;
+}

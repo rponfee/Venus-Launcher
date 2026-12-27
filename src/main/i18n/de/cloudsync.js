@@ -9,7 +9,7 @@ module.exports = {
   errApi: "Die Cloud hat mit einem Fehler geantwortet ({status}): {detail}",
   errDenied: "Die Cloud hat den Vorgang abgelehnt.",
   errNotFound: "Die Datei wurde in der Cloud nicht gefunden.",
-  errQuota: "Die Cloud hat den Upload abgelehnt: Wahrscheinlich hast du das Speicherlimit erreicht (2 GB pro Konto). Lösche alte Kopien und versuche es erneut.",
+  errQuota: "Die Cloud hat den Upload abgelehnt: Du hast das Speicherlimit deines Kontos erreicht oder die Venus-Cloud ist voll. Lösche alte Kopien und versuche es erneut.",
   errPartTooLarge: "Die Cloud konnte einen Teil der Welt nicht speichern. Versuche es später erneut.",
   errRace: "Ein anderer PC hat eine neue Kopie hochgeladen, während du diese hochgeladen hast. Prüfe den Konflikt und wähle aus, welche Kopie behalten werden soll.",
   errGameRunning: "Schließe das Spiel, bevor du die Welten dieser Instanz synchronisierst.",

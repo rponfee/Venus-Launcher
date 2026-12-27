@@ -97,6 +97,26 @@ function openLoginWindow(url, redirectPrefix) {
   });
 }
 
+// Recarga en vivo para desarrollo (ver createWindow): espera a que terminen de guardarse los archivos.
+function watchRenderer(win) {
+  let timer = null;
+  try {
+    const watcher = fs.watch(path.join(__dirname, '../renderer'), { recursive: true }, (_evt, file) => {
+      if (!file || /(^|[\\/])test[\\/]/.test(file)) return;
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (!win.isDestroyed()) win.webContents.reloadIgnoringCache();
+      }, 400);
+    });
+    win.once('closed', () => {
+      clearTimeout(timer);
+      watcher.close();
+    });
+  } catch (err) {
+    console.warn('[live] no se pudo vigilar la interfaz:', err?.message || err);
+  }
+}
+
 function createWindow() {
   const branding = windowBranding();
   mainWindow = new BrowserWindow({
@@ -126,6 +146,9 @@ function createWindow() {
   if (DEVSHOT && !process.env.VENUS_DEVSHOT_KEEP) mainWindow.setIgnoreMouseEvents(true);
   mainWindow.on('maximize', () => mainWindow.webContents.send('window:maximized', true));
   mainWindow.on('unmaximize', () => mainWindow.webContents.send('window:maximized', false));
+  // Desarrollo: con VENUS_LIVE=1 (nunca en la app empaquetada) la interfaz se recarga sola al cambiar un archivo
+  // de src/renderer. La variable se hereda al pasar por el modo Performance y volver.
+  if (!app.isPackaged && process.env.VENUS_LIVE === '1') watchRenderer(mainWindow);
 
   // Links externos al navegador del sistema; nunca navegar fuera de la app.
   mainWindow.webContents.setWindowOpenHandler(({ url }) => {
@@ -183,9 +206,16 @@ function realGamesRunning() {
 
 const cipher = require('./core/cipher').createCipher(safeStorage);
 
-modulesLoader.preReady({ app });
+// Cambio de modo (native/docs/protocolo-modos.md): con --venus-auth corre el ayudante de cuentas sin ventana; si el
+// modo Performance está abierto o hay que pasarle el control, modules/launchmode/boot.js se encarga y sale. En esos
+// casos no se cargan los módulos, no se pide el candado de instancia única y no se crea ninguna ventana.
+const bootMode = require('./modules/launchmode/boot').start({ app, safeStorage, resolveDataDir, devshot: DEVSHOT, smoke: SMOKE_TEST });
 
-if (!DEVSHOT && !app.requestSingleInstanceLock()) {
+if (bootMode === 'normal') modulesLoader.preReady({ app });
+
+if (bootMode !== 'normal') {
+  // Nada más: el ayudante o el traspaso terminan el proceso por su cuenta.
+} else if (!DEVSHOT && !app.requestSingleInstanceLock()) {
   app.quit();
 } else {
   app.on('second-instance', (event, argv) => {
@@ -288,7 +318,8 @@ if (!DEVSHOT && !app.requestSingleInstanceLock()) {
       const cfg = await settings.get();
       if (!mainWindow || mainWindow.isDestroyed()) return;
       if (st.state === 'running') {
-        if (cfg.afterLaunch === 'minimize') mainWindow.minimize();
+        // 'performance': el juego se lanzó acá porque no se pudo pasar al modo Performance (modules/launchmode.js).
+        if (cfg.afterLaunch === 'minimize' || cfg.afterLaunch === 'performance') mainWindow.minimize();
         else if (cfg.afterLaunch === 'hide') {
           hiddenForGame = true;
           mainWindow.hide();

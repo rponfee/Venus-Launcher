@@ -20,7 +20,7 @@ export default {
   error: "Impossible de rechercher ou de télécharger la mise à jour. Vérifiez votre connexion et réessayez.",
   disabled: "Les mises à jour automatiques sont indisponibles.",
   disabledDevelopment: "Les mises à jour automatiques sont activées dans la version installée.",
-  disabledPlatform: "Les mises à jour automatiques sont disponibles pour l’installation Windows.",
+  disabledPlatform: "Les mises à jour automatiques sont disponibles pour l’installation Windows et pour l’AppImage Linux.",
   disabledUnconfigured: "Aucun canal de mise à jour n’est encore configuré dans cette compilation.",
   disabledUnavailable: "Le composant de mise à jour est indisponible dans cette compilation.",
   progressLabel: "Téléchargement de la mise à jour",

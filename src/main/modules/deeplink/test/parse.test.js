@@ -133,6 +133,18 @@ test('instancia: un solo segmento seguro', () => {
   }
 });
 
+test('código de Compartir: solo la forma PACK-XXXXXX, en mayúsculas', () => {
+  assert.deepEqual(parseLink('venus://pack/PACK-AB23CD'), { kind: 'pack', code: 'PACK-AB23CD', link: 'venus://pack/PACK-AB23CD' });
+  assert.deepEqual(parseLink('venus://pack/pack-ab23cd/'), { kind: 'pack', code: 'PACK-AB23CD', link: 'venus://pack/PACK-AB23CD' });
+  assert.equal(parseLink('VENUS://PACK/PACK-ZZ99ZZ').code, 'PACK-ZZ99ZZ');
+  // Un parámetro desconocido se ignora y no pasa al link que se muestra
+  assert.equal(parseLink('venus://pack/PACK-AB23CD?x=1/../..').link, 'venus://pack/PACK-AB23CD');
+  // Sin el prefijo, con letras que el servidor nunca genera (I, O, 0, 1), de otro largo o con más segmentos
+  for (const link of ['venus://pack/', 'venus://pack/AB23CD', 'venus://pack/PACK-AB23C', 'venus://pack/PACK-AB23CDE', 'venus://pack/PACK-AB2ICD', 'venus://pack/PACK-AB2OCD', 'venus://pack/PACK-AB20CD', 'venus://pack/PACK-AB21CD', 'venus://pack/PACK-AB23CD/x', 'venus://pack/PACK_AB23CD', 'venus://pack/..']) {
+    assert.equal(parseLink(link), null, link);
+  }
+});
+
 test('lo que no es un link válido se ignora', () => {
   for (const value of [
     null,

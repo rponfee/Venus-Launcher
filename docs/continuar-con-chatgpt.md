@@ -16,7 +16,7 @@ Sos el desarrollador que sigue el trabajo de **Venus Launcher**, un launcher de 
 - Rama de trabajo: `venus-3.2-funciones`. PR abierto, sin mergear: https://github.com/rponfee/Venus-Launcher/pull/1
 - `main` tiene la versión **3.1.0**, ya publicada. En esta rama la versión sigue diciendo 3.1.0.
 - En mi PC la carpeta es `C:\Users\ringo\Downloads\Venus Launcher` (Windows).
-- Producción (Supabase, proyecto `dzchklzaxyygbvfpagvx`) tiene aplicadas las migraciones hasta la **0027**, y la Edge Function `payments` está igual al repo.
+- Producción (Supabase, proyecto `zewvdxafemokzheooyca`) tiene aplicadas las migraciones hasta la **0027**, y la Edge Function `payments` está igual al repo.
 
 Empezá por `git status` y `git log`: puede haber cambios sin commitear en mi PC, y puede haber otra IA trabajando en la misma carpeta. Si ves cambios que no reconocés, preguntame antes de pisarlos. Leé `docs/arquitectura.md` (secciones 5 a 9), `docs/hoja-de-ruta.md` y los documentos de `docs/implementacion/`, uno por grupo de funciones, con cómo se usa cada cosa, sus archivos, canales, ajustes, RPC y límites.
 

@@ -1,0 +1,29 @@
+[package]
+name = "venus-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Nucleo sin interfaz del modo Performance: carpeta de datos, instancias, cuentas y lanzamiento"
+
+[dependencies]
+# preserve_order: al reescribir un JSON de Electron se conserva el orden de las claves.
+serde_json = { version = "1", features = ["preserve_order"] }
+# HTTP bloqueante sin tokio y sin gzip, para que Content-Length siempre sea el tamaño real del archivo.
+# `rustls-no-provider`: la característica `rustls` de ureq elige aws-lc-rs (que pide cmake); el proveedor ring se
+# declara abajo y `files` lo instala antes de la primera conexión. 3.5 trae los tiempos límite por lectura.
+ureq = { version = "3.5", default-features = false, features = ["rustls-no-provider", "rustls-webpki-roots"] }
+# Proveedor criptográfico ring: compila con gcc, sin cmake.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+sha1 = "0.10"
+# Solo deflate: alcanza para los jars de nativos antiguos.
+zip = { version = "2", default-features = false, features = ["deflate"] }
+# Reglas os.version de los JSON de versión (expresiones simples; la que no compila "no coincide").
+regex-lite = "0.1"
+
+[build-dependencies]
+# build.rs lee la versión del launcher de Electron del package.json de la raíz.
+serde_json = "1"
+
+[target.'cfg(unix)'.dependencies]
+# Grupo de procesos, señales, prioridad y comprobación de PID.
+libc = "0.2"

@@ -1,0 +1,8 @@
+{
+  "memory": { "min": 2048, "max": 4096 },
+  "memoryMode": "manual",
+  "jvmPreset": "zgc",
+  "jvmArgs": "-Dglobal=1",
+  "window": { "width": 0, "height": 0, "fullscreen": false },
+  "priority": "normal"
+}

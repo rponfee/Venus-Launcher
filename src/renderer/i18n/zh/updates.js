@@ -20,7 +20,7 @@ export default {
   error: "无法检查或下载更新。请检查网络连接后重试。",
   disabled: "自动更新不可用。",
   disabledDevelopment: "自动更新在安装版中启用。",
-  disabledPlatform: "自动更新适用于 Windows 安装版。",
+  disabledPlatform: "自动更新适用于 Windows 安装版和 Linux AppImage。",
   disabledUnconfigured: "此构建版本尚未配置更新渠道。",
   disabledUnavailable: "此构建版本的更新组件不可用。",
   progressLabel: "更新下载",

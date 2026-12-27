@@ -5,6 +5,8 @@
 //   perfhistory:list({ instanceId?, limit? }) -> [partida sin la serie], de la mas nueva a la mas vieja
 //   perfhistory:get(id)    -> partida con su serie { t, ram, cpu, fps } (o null)
 //   perfhistory:remove(id) -> true · perfhistory:clear() -> true
+//   perfhistory:benchmark(instanceId) -> { mark, before, after, rows } o null: antes y después de la última vez que se
+//                        aplicó Optimizar (perfhistory/benchmark.js). modules/perf.js anota esa vez con markOptimized().
 // Evento perfhistory:updated (cuando se guarda o se borra una partida).
 const os = require('os');
 const path = require('path');
@@ -15,6 +17,8 @@ const instances = require('../core/instances');
 const { readFps } = require('./perfhistory/fps');
 const { summarize } = require('./perfhistory/summary');
 const { createStore } = require('./perfhistory/store');
+const { beforeAfter } = require('./perfhistory/benchmark');
+const { readJson, writeJson } = require('../core/util');
 
 const SAMPLE_MS = 10 * 1000;
 const CHECKPOINT_EVERY = 30; // cada 5 minutos se guarda lo que va (si el launcher se cierra de golpe, no se pierde todo)
@@ -91,6 +95,33 @@ async function finish(id, crashed) {
   }
 }
 
+// ---------- Antes y después de optimizar ----------
+const MAX_MARKS = 200;
+const marksFile = () => path.join(paths.root(), 'data', 'perfhistory', 'marks.json');
+
+async function readMarks() {
+  const doc = await readJson(marksFile(), {});
+  return doc && typeof doc === 'object' && !Array.isArray(doc) ? doc : {};
+}
+
+// Anota cuándo se optimizó una instancia y qué se tocó. Solo queda la última vez de cada instancia.
+async function markOptimized(instanceId, changes = {}) {
+  if (typeof instanceId !== 'string' || !instanceId) return false;
+  const marks = await readMarks();
+  marks[instanceId] = {
+    at: Date.now(),
+    memory: Boolean(changes.memory),
+    jvmPreset: Boolean(changes.jvmPreset),
+    mods: Array.isArray(changes.installed) ? changes.installed.length : 0,
+    options: Array.isArray(changes.options) ? changes.options.length : 0,
+  };
+  const ids = Object.keys(marks);
+  if (ids.length > MAX_MARKS) for (const id of ids.sort((a, b) => marks[a].at - marks[b].at).slice(0, ids.length - MAX_MARKS)) delete marks[id];
+  await writeJson(marksFile(), marks);
+  st.ctx?.send?.('perfhistory:updated', { marked: instanceId });
+  return true;
+}
+
 function register({ handle, send, onQuit }) {
   st.ctx = { send };
   st.store = createStore(path.join(paths.root(), 'data', 'perfhistory'));
@@ -112,6 +143,12 @@ function register({ handle, send, onQuit }) {
     send('perfhistory:updated', { id, removed: true });
     return ok;
   });
+  handle('perfhistory:benchmark', async (instanceId) => {
+    if (typeof instanceId !== 'string' || !instanceId) return null;
+    const mark = (await readMarks())[instanceId];
+    if (!mark || !Number.isFinite(mark.at)) return null;
+    return { mark, ...beforeAfter(await st.store.list({ instanceId }), mark.at) };
+  });
   handle('perfhistory:clear', async () => {
     await st.store.clear();
     send('perfhistory:updated', { cleared: true });
@@ -126,4 +163,4 @@ function register({ handle, send, onQuit }) {
   });
 }
 
-module.exports = { register, SAMPLE_MS };
+module.exports = { register, markOptimized, SAMPLE_MS };

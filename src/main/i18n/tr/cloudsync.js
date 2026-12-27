@@ -9,7 +9,7 @@ module.exports = {
   errApi: "Bulut bir hatayla yanıt verdi ({status}): {detail}",
   errDenied: "Bulut işlemi reddetti.",
   errNotFound: "Dosya bulutta bulunamadı.",
-  errQuota: "Bulut yüklemeyi reddetti: büyük olasılıkla alan sınırına ulaştın (hesap başına 2 GB). Eski kopyaları sil ve tekrar dene.",
+  errQuota: "Bulut yüklemeyi reddetti: hesabının alan sınırına ulaştın ya da Venus bulutu dolu. Eski kopyaları sil ve tekrar dene.",
   errPartTooLarge: "Bulut dünyanın bir parçasını kaydedemedi. Daha sonra tekrar dene.",
   errRace: "Sen bunu yüklerken başka bir bilgisayar yeni bir kopya yükledi. Çakışmayı incele ve hangisini saklayacağını seç.",
   errGameRunning: "Bu örneğin dünyalarını eşitlemeden önce oyunu kapat.",
