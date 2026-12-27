@@ -412,6 +412,12 @@ jobs:
         run: |
           app="dist/mac-universal/Venus Launcher.app"
           node scripts/check-package.js "$app/Contents/Resources/app.asar"
+          # El modo Performance, ya firmado, tiene que arrancar (--selfcheck no abre ventana). Si no arranca no corta
+          # el job: el launcher lo comprueba igual al abrir y en ese caso no ofrece ese modo.
+          perf="$app/Contents/Resources/perf/venus-performance"
+          if [ -f "$perf" ]; then
+            "$perf" --selfcheck || echo '::warning title=Modo Performance::venus-performance --selfcheck falló en macOS: el launcher sale sin ese modo.'
+          fi
           codesign -dv --verbose=2 "$app"
           # El mod de la insignia va adentro igual que en Windows
           node -e "const a=require('@electron/asar');const n=a.listPackage(process.argv[1],{isPack:false}).filter((f)=>/ingame[\\/]mods[\\/]venus-badge-mc.*\.jar$/.test(f)).length;console.log(n+' .jar de la insignia en el paquete');process.exit(n?0:1)" "$app/Contents/Resources/app.asar" \

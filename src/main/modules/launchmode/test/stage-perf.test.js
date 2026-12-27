@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const beforePack = require('../../../../../scripts/stage-perf');
-const { stage, workspaceVersion } = beforePack;
+const { stage, workspaceVersion, afterPack, refreshManifest } = beforePack;
 const { tempDir, fakePerfDir, sha1 } = require('./helpers');
 
 function project(t, version = '0.4.0') {
@@ -105,4 +105,26 @@ test('gancho beforePack: es la exportación del módulo y traduce plataforma y a
   assert.equal(typeof beforePack, 'function');
   await beforePack({ electronPlatformName: 'plataforma-desconocida', arch: 1 }); // no hace nada ni falla
   await beforePack({ electronPlatformName: 'linux', arch: 99 });
+});
+
+test('gancho afterPack: si la firma cambió los .exe, el manifiesto pasa a describir lo que quedó en el paquete', async (t) => {
+  const out = tempDir(t, 'venus-afterpack-');
+  const perf = fakePerfDir(path.join(out, 'resources', 'perf'), { ext: '.exe' });
+  fs.writeFileSync(path.join(perf, 'venus-performance.exe'), 'gui-v1 + firma');
+  await afterPack({ electronPlatformName: 'win32', appOutDir: out });
+  const manifest = JSON.parse(fs.readFileSync(path.join(perf, 'perf-manifest.json'), 'utf8'));
+  assert.deepEqual(manifest.files['venus-performance'], { size: 14, sha1: sha1('gui-v1 + firma') });
+  assert.deepEqual(manifest.files.venus, { size: 6, sha1: sha1('cli-v1') });
+  assert.equal(manifest.version, '0.1.0');
+  assert.equal(refreshManifest(perf, 'win'), false); // ya coincide: no se reescribe
+});
+
+test('gancho afterPack: no toca macOS (la firma viene después) ni un paquete sin modo Performance', async (t) => {
+  const out = tempDir(t, 'venus-afterpack-');
+  const perf = fakePerfDir(path.join(out, 'resources', 'perf'));
+  const before = fs.readFileSync(path.join(perf, 'perf-manifest.json'), 'utf8');
+  fs.writeFileSync(path.join(perf, 'venus'), 'cli-v1 + firma');
+  await afterPack({ electronPlatformName: 'darwin', appOutDir: out });
+  assert.equal(fs.readFileSync(path.join(perf, 'perf-manifest.json'), 'utf8'), before);
+  await afterPack({ electronPlatformName: 'linux', appOutDir: tempDir(t, 'venus-afterpack-') }); // sin carpeta perf: no falla
 });

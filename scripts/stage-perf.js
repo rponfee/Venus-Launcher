@@ -8,6 +8,9 @@
 //   2. native/target/release/     solo si se empaqueta para la misma plataforma y arquitectura de esta máquina
 // macOS: solo native/dist/mac-universal/ (el mismo binario universal en las dos mitades del paquete universal;
 // binarios de una sola arquitectura harían fallar la fusión).
+// Después de copiar (build.afterPack) el manifiesto se vuelve a calcular sobre lo que quedó en el paquete: en Windows
+// electron-builder firma los .exe de extraResources al copiarlos y, con certificado, cambian de tamaño y de hash.
+// En macOS no se toca: la firma del .app viene después, reescribe los binarios y sella también el manifiesto.
 // Si no hay binario para esa plataforma no falla: avisa, deja la carpeta sin crear y el paquete sale sin el modo
 // Performance (en Ajustes no aparece). A mano: node scripts/stage-perf.js [--os=linux|win|mac] [--arch=x64|arm64]
 const fs = require('fs');
@@ -103,7 +106,34 @@ async function beforePack(context) {
   if (os && arch) stage({ os, arch });
 }
 
+// Vuelve a escribir size y sha1 de perf-manifest.json con los archivos que hay en `dir`. true si cambió algo.
+function refreshManifest(dir, os) {
+  let manifest;
+  try {
+    manifest = JSON.parse(fs.readFileSync(path.join(dir, MANIFEST), 'utf8'));
+  } catch {
+    return false; // paquete sin modo Performance
+  }
+  const files = {};
+  for (const name of Object.keys(manifest.files || {})) {
+    const file = path.join(dir, name.endsWith('.exe') ? name : exeName(name, os));
+    files[name] = isFile(file) ? describe(file) : manifest.files[name];
+  }
+  if (JSON.stringify(files) === JSON.stringify(manifest.files)) return false;
+  fs.writeFileSync(path.join(dir, MANIFEST), `${JSON.stringify({ ...manifest, files }, null, 2)}\n`);
+  return true;
+}
+
+// Gancho afterPack de electron-builder: { electronPlatformName, appOutDir, ... }.
+async function afterPack(context) {
+  const os = OS_NAMES[context.electronPlatformName];
+  if (!os || os === 'mac' || !context.appOutDir) return;
+  if (refreshManifest(path.join(context.appOutDir, 'resources', 'perf'), os)) console.log('Modo Performance: manifiesto actualizado con los binarios firmados.');
+}
+
 module.exports = beforePack;
+module.exports.afterPack = afterPack;
+module.exports.refreshManifest = refreshManifest;
 module.exports.stage = stage;
 module.exports.workspaceVersion = workspaceVersion;
 

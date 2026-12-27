@@ -61,6 +61,7 @@
       "onlyLoadAppFromAsar": true
     },
     "beforePack": "./scripts/stage-perf.js",
+    "afterPack": "./scripts/stage-perf.js",
     "extraResources": [
       {
         "from": "build/icon.ico",

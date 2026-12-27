@@ -6,6 +6,8 @@
 // Para aprobar un archivo grande, agregalo a APPROVED con el motivo.
 // También mira el binario del modo Performance (resources/perf/, al lado de app.asar; lo prepara scripts/stage-perf.js):
 // si está, tiene que coincidir con su perf-manifest.json; si falta, avisa, y con VENUS_REQUIRE_PERF=1 falla.
+// En macOS no se compara byte a byte: la firma del .app (también la ad hoc) reescribe cada binario después de
+// prepararlo. Ahí se pide que sea universal como la app, y la integridad la revisa codesign en el workflow.
 const asar = require('@electron/asar');
 const crypto = require('crypto');
 const fs = require('fs');
@@ -50,7 +52,17 @@ for (const f of files) {
   if (f.size > MAX_FILE && !APPROVED.has(unixName)) problems.push(`${unixName} pesa ${mib(f.size)} (tope ${mib(MAX_FILE)}): reducilo o aprobalo en scripts/check-package.js.`);
   for (const [re, why] of FORBIDDEN) if (re.test(f.name)) problems.push(`${unixName} no tiene que estar en el paquete: ${why}.`);
 }
+// Arquitecturas de un binario Mach-O universal (cabecera "fat", en big-endian), o null si no lo es.
+function machoArchs(data) {
+  if (data.length < 8 || data.readUInt32BE(0) !== 0xcafebabe) return null;
+  const names = { 0x01000007: 'x64', 0x0100000c: 'arm64' };
+  const archs = [];
+  for (let i = 0, n = Math.min(data.readUInt32BE(4), 8); i < n && 12 + i * 20 <= data.length; i++) archs.push(names[data.readUInt32BE(8 + i * 20)] || 'otra');
+  return archs;
+}
+
 const perfDir = path.join(path.dirname(ARCHIVE), 'perf');
+const signedMac = /\.app[\\/]Contents[\\/]Resources$/.test(path.dirname(ARCHIVE));
 const perfBin = ['venus-performance.exe', 'venus-performance'].find((name) => fs.existsSync(path.join(perfDir, name)));
 if (perfBin) {
   let manifest = null;
@@ -64,7 +76,10 @@ if (perfBin) {
     const file = path.join(perfDir, name.endsWith(ext) ? name : `${name}${ext}`);
     const data = fs.existsSync(file) ? fs.readFileSync(file) : null;
     if (!data) problems.push(`perf/${path.basename(file)} figura en perf-manifest.json y no está en el paquete.`);
-    else if (data.length !== entry.size || crypto.createHash('sha1').update(data).digest('hex') !== entry.sha1) problems.push(`perf/${path.basename(file)} no coincide con perf-manifest.json.`);
+    else if (signedMac) {
+      const archs = machoArchs(data);
+      if (!archs || !archs.includes('x64') || !archs.includes('arm64')) problems.push(`perf/${path.basename(file)} no es un binario universal (x64 y arm64): ${archs ? archs.join(', ') : 'no es Mach-O universal'}.`);
+    } else if (data.length !== entry.size || crypto.createHash('sha1').update(data).digest('hex') !== entry.sha1) problems.push(`perf/${path.basename(file)} no coincide con perf-manifest.json.`);
   }
   if (manifest) console.log(`Modo Performance: ${perfBin} ${manifest.version}`);
 } else {

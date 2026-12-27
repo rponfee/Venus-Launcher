@@ -492,6 +492,7 @@ Rendimiento (`modes::announce_performance`, `retire_performance`, `mark_ready`, 
   `arm64` | `universal`, los mismos nombres que las macros `${os}` y `${arch}` de electron-builder):
   - `venus-performance[.exe]` y `venus[.exe]` (en Linux y macOS con modo 0755);
   - `perf-manifest.json`: `{ "version": "0.1.0", "protocol": 1, "files": { "venus-performance": { "size": <bytes>, "sha1": "<hex>" }, "venus": { … } } }`.
+    En macOS `size` y `sha1` describen el binario antes de firmar: la firma del `.app` (también la ad hoc) lo reescribe. Ahí no hace falta copia estable (§5.2), así que nadie los compara; `scripts/check-package.js` pide en su lugar que el binario sea universal.
 - `package.json`, `build.extraResources`: se suma `{ "from": "native/dist/${os}-${arch}", "to": "perf" }`.
   Queda en `process.resourcesPath/perf/`, al lado de `app.asar`.
 - macOS: binario universal (`lipo` de x86_64 y aarch64); la firma ad hoc tiene que cubrirlo.
